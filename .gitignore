@@ -1,0 +1,10 @@
+# System and editor files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+
+# Dependencies and build output
+node_modules/
+__pycache__/
+*.pyc
