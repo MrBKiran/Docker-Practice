@@ -1,0 +1,7 @@
+services:
+  web:
+    image: traefik/whoami
+    ports:
+      - "8080:80"
+    environment:
+      WHOAMI_NAME: team-red

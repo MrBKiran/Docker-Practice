@@ -1,0 +1,33 @@
+{
+  "name": "Docker practice",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    // A Docker engine of its own inside the container, so nothing you do here can touch
+    // another one. "moby": false installs Docker's own packages.
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "version": "latest",
+      "moby": false
+    }
+  },
+  // The smallest Codespaces machine. It uses the fewest of your free hours.
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+  "containerEnv": {
+    // Tells "lab wipe" that this engine is only for practice.
+    "LAB_ISOLATED": "1"
+  },
+  "onCreateCommand": "bash practice/lib/install.sh",
+  "postCreateCommand": "bash practice/lib/pull-images.sh",
+  "postAttachCommand": "bash practice/lib/welcome.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["docker.docker"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        // Task files open the way they're meant to be read.
+        "workbench.editorAssociations": {
+          "**/my-work/**/TASK.md": "vscode.markdown.preview.editor"
+        }
+      }
+    }
+  }
+}

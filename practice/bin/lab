@@ -1,0 +1,282 @@
+#!/usr/bin/env bash
+# lab: the helper for the Docker practice exercises.
+# Run "lab help" to see what it can do.
+set -uo pipefail
+
+SELF=$(readlink -f "${BASH_SOURCE[0]}")
+ROOT=$(cd "$(dirname "$SELF")/.." && pwd)
+WORK_ROOT=${LAB_WORK:-$ROOT/my-work}
+INDEX=$ROOT/exercises/index.txt
+PROGRESS=$WORK_ROOT/.progress
+CURRENT=$WORK_ROOT/.current
+export ROOT WORK_ROOT
+
+# shellcheck source=../lib/ui.sh
+. "$ROOT/lib/ui.sh"
+# shellcheck source=../lib/clean.sh
+. "$ROOT/lib/clean.sh"
+
+# ---------------------------------------------------------------- the index
+# exercises/index.txt holds one exercise a line: group | level | id | title
+
+rows()      { grep -v -e '^#' -e '^[[:space:]]*$' "$INDEX"; }
+ids()       { rows | awk -F' *[|] *' '{print $3}'; }
+field()     { rows | awk -F' *[|] *' -v id="$1" -v n="$2" '$3==id {print $n; exit}'; }
+known()     { [ -n "$(field "$1" 3)" ]; }
+is_done()   { [ -f "$PROGRESS" ] && grep -q "^$1 " "$PROGRESS"; }
+next_id()   { local i; for i in $(ids); do is_done "$i" || { echo "$i"; return; }; done; }
+current()   { [ -f "$CURRENT" ] && cat "$CURRENT"; }
+
+need_docker() {
+  docker info >/dev/null 2>&1 && return
+  die "Docker isn't answering. Run ${B}lab doctor${N} to see why."
+}
+
+# Turns what they typed into an exercise id: an id, a number from "lab list",
+# or nothing for the exercise they're on.
+pick() {
+  local want=${1:-} hits
+  if [ -z "$want" ]; then
+    want=$(current)
+    [ -n "$want" ] || die "Which exercise? Run ${B}lab list${N}, then for example ${B}lab start $(ids | head -1)${N}."
+  fi
+  if [[ $want =~ ^[0-9]+$ ]]; then want=$(ids | sed -n "${want}p"); fi
+  known "$want" && { echo "$want"; return; }
+  hits=$(ids | grep -F -- "$want" | head -5)
+  if [ -n "$hits" ] && [ "$(wc -l <<<"$hits")" = 1 ]; then echo "$hits"; return; fi
+  [ -n "$hits" ] && die "No exercise is called \"$1\". Did you mean one of these?"$'\n'"$(sed 's/^/  /' <<<"$hits")"
+  die "No exercise is called \"$1\". Run ${B}lab list${N} to see them all."
+}
+
+# ---------------------------------------------------------------- commands
+
+cmd_list() {
+  local g="" n=0 mark cur; cur=$(current)
+  while IFS='|' read -r group level id title; do
+    group=$(trim "$group"); level=$(trim "$level"); id=$(trim "$id"); title=$(trim "$title")
+    n=$((n + 1))
+    if [ "$group" != "$g" ]; then g=$group; printf '\n%s%s%s  %s%s%s\n' "$B" "$group" "$N" "$D" "$level" "$N"; fi
+    mark="$D·$N"; is_done "$id" && mark="$OK"
+    [ "$id" = "$cur" ] && ! is_done "$id" && mark="$HERE"
+    printf ' %s %3d  %-26s %s\n' "$mark" "$n" "$id" "$title"
+  done < <(rows)
+  printf '\n%s done, %s in all. Start one with %slab start <name or number>%s.\n' \
+    "$(done_count)" "$n" "$B" "$N"
+}
+
+done_count() { local i n=0; for i in $(ids); do is_done "$i" && n=$((n + 1)); done; echo "$n"; }
+
+show_task() {
+  local id=$1
+  printf '\n%s%s%s  %s%s, %s%s\n' "$B" "$(field "$id" 4)" "$N" "$D" "$(field "$id" 1)" "$(field "$id" 2)" "$N"
+  md <"$ROOT/exercises/$id/task.md"
+  printf '\n%sYour files:%s %s\n' "$D" "$N" "$WORK_ROOT/$id"
+  printf '%sWhen you think it works:%s lab check   %sStuck:%s lab hint   %sStart over:%s lab reset\n' \
+    "$D" "$N" "$D" "$N" "$D" "$N"
+}
+
+cmd_start() {
+  local id prev; id=$(pick "${1:-$(next_id)}") || exit 1
+  need_docker
+  prev=$(current)
+  if [ -n "$prev" ] && [ "$prev" != "$id" ] && known "$prev" && leftovers "$prev"; then
+    say "\"$prev\" still has containers or other things on your Docker engine."
+    if ask "Remove them so they don't get in the way? Your files stay." y; then clean "$prev"; fi
+  fi
+  if [ -d "$WORK_ROOT/$id" ]; then
+    echo "$id" >"$CURRENT"
+    say "You've started this one before, so you're back where you left off. ${B}lab reset${N} gives you a fresh copy."
+    show_task "$id"; return
+  fi
+  prepare "$id" || exit 1
+  show_task "$id"
+  open_task "$id"
+}
+
+# Puts the starter files in place and runs the exercise's own setup.
+prepare() {
+  local id=$1 dir=$WORK_ROOT/$1 log
+  mkdir -p "$dir"
+  [ -d "$ROOT/exercises/$id/start" ] && cp -R "$ROOT/exercises/$id/start/." "$dir/"
+  cp "$ROOT/exercises/$id/task.md" "$dir/TASK.md"
+  echo "$id" >"$CURRENT"
+  rm -f "$WORK_ROOT/.hints-$id"
+  if [ -f "$ROOT/exercises/$id/setup.sh" ]; then
+    say "Getting things ready…"
+    log=$(mktemp)
+    if ! (cd "$dir" && bash -eu -o pipefail "$ROOT/exercises/$id/setup.sh") >"$log" 2>&1; then
+      tail -15 "$log"; rm -f "$log"
+      clean "$id"; rm -rf "$dir"; rm -f "$CURRENT"
+      die "The setup for \"$id\" didn't finish. The last lines above say why. Run ${B}lab start $id${N} to try again."
+    fi
+    rm -f "$log"
+  fi
+}
+
+# In VS Code and Codespaces, also opens the task beside the terminal.
+open_task() {
+  [ -n "${CODESPACES:-}${REMOTE_CONTAINERS:-}" ] && [ -t 1 ] && command -v code >/dev/null &&
+    code "$WORK_ROOT/$1/TASK.md" >/dev/null 2>&1
+  return 0
+}
+
+cmd_task() { local id; id=$(pick "${1:-}") || exit 1; show_task "$id"; }
+
+cmd_hint() {
+  local id file total seen; id=$(pick "${1:-}") || exit 1
+  file=$ROOT/exercises/$id/hints.md
+  total=$(grep -c '^## ' "$file")
+  seen=$(cat "$WORK_ROOT/.hints-$id" 2>/dev/null || echo 0)
+  if [ "$seen" -ge "$total" ]; then
+    say "You've seen all $total hints. Here they are again. ${B}lab solution${N} shows a full worked answer."
+    md <"$file"; return
+  fi
+  seen=$((seen + 1)); mkdir -p "$WORK_ROOT"; echo "$seen" >"$WORK_ROOT/.hints-$id"
+  printf '\n%sHint %s of %s%s\n' "$B" "$seen" "$total" "$N"
+  awk -v n="$seen" '/^## /{c++; next} c==n' "$file" | md
+}
+
+cmd_check() {
+  local id; id=$(pick "${1:-}") || exit 1
+  need_docker
+  [ -d "$WORK_ROOT/$id" ] || die "You haven't started this one yet. Run ${B}lab start $id${N}."
+  printf '\n%s%s%s\n' "$B" "$(field "$id" 4)" "$N"
+  if (cd "$WORK_ROOT/$id" && . "$ROOT/lib/check.sh" && . "$ROOT/exercises/$id/check.sh" && finish); then
+    is_done "$id" || echo "$id $(date +%F)" >>"$PROGRESS"
+    printf '\n%sIt works.%s %s of %s exercises done.\n' "$G$B" "$N" "$(done_count)" "$(ids | wc -l)"
+    local nx; nx=$(next_id)
+    if [ -n "$nx" ]; then printf 'Next: %slab start %s%s  (%s)\n' "$B" "$nx" "$N" "$(field "$nx" 4)"
+    else echo "That was the last one. The playground is yours: lab play"; fi
+    return 0
+  fi
+  printf '\nNot there yet. Fix the point marked %s and run %slab check%s again. %slab hint%s gives you a nudge.\n' "$NO" "$B" "$N" "$B" "$N"
+  return 1
+}
+
+cmd_solution() {
+  local id="" apply="" a
+  for a in "$@"; do case $a in --apply) apply=1 ;; *) id=$a ;; esac; done
+  id=$(pick "$id") || exit 1
+  if [ -n "$apply" ]; then
+    need_docker
+    [ -d "$WORK_ROOT/$id" ] || prepare "$id" || exit 1
+    say "Running the worked solution for \"$id\" in $WORK_ROOT/$id"
+    (cd "$WORK_ROOT/$id" && solution_script "$ROOT/solutions/$id/README.md" | bash -e -o pipefail) || die "The solution stopped with an error."
+    return
+  fi
+  if ! is_done "$id" && [ -t 0 ]; then
+    ask "You haven't solved this one yet. Show the solution anyway?" n || { say "Good call. ${B}lab hint${N} is there if you need it."; return; }
+  fi
+  md <"$ROOT/solutions/$id/README.md"
+  printf '\n%sTo see it run for real, use%s lab solution %s --apply\n' "$D" "$N" "$id"
+}
+
+cmd_reset() {
+  local id="" yes="" a old
+  for a in "$@"; do case $a in -y | --yes) yes=1 ;; *) id=$a ;; esac; done
+  id=$(pick "$id") || exit 1
+  need_docker
+  if [ -z "$yes" ]; then
+    say "This removes what \"$id\" made on your Docker engine and gives you fresh starter files."
+    ask "Go ahead?" y || return 0
+  fi
+  clean "$id"
+  if [ -d "$WORK_ROOT/$id" ]; then
+    old=$WORK_ROOT/.old/$id; rm -rf "$old"; mkdir -p "$WORK_ROOT/.old"
+    # Files that a container wrote can belong to root, so move the folder whole.
+    mv "$WORK_ROOT/$id" "$old"
+    say "Your earlier files are in $old, in case you want something back."
+  fi
+  prepare "$id" || exit 1
+  say "\"$id\" is fresh again. ${B}lab task${N} shows what to do."
+}
+
+cmd_clean() {
+  local id; id=$(pick "${1:-}") || exit 1
+  need_docker; clean "$id"; say "Removed what \"$id\" made on your Docker engine. Your files stay."
+}
+
+cmd_status() {
+  local cur nx; cur=$(current); nx=$(next_id)
+  printf '%s of %s exercises done.\n' "$(done_count)" "$(ids | wc -l)"
+  [ -n "$cur" ] && printf 'You are on: %s (%s)\n' "$cur" "$(field "$cur" 4)"
+  [ -n "$nx" ] && printf 'Next: lab start %s\n' "$nx"
+}
+
+cmd_play() {
+  local tpl=${1:-} name=${2:-} dir
+  if [ -z "$tpl" ]; then
+    printf '\n%sThe playground%s: a ready-made app to do whatever you like with.\n\n' "$B" "$N"
+    for dir in "$ROOT"/playground/*/; do
+      printf '  %-14s %s\n' "$(basename "$dir")" "$(cat "$dir/.about")"
+    done
+    printf '\nCopy one with %slab play <app> [your name for it]%s. Ideas to try are in practice/playground/README.md.\n' "$B" "$N"
+    return
+  fi
+  [ -d "$ROOT/playground/$tpl" ] || die "There is no app called \"$tpl\". Run ${B}lab play${N} to see them."
+  name=${name:-$tpl}; dir=$WORK_ROOT/play/$name
+  [ -e "$dir" ] && die "You already have $dir. Pick another name: ${B}lab play $tpl my-second-try${N}"
+  mkdir -p "$dir"; cp -R "$ROOT/playground/$tpl/." "$dir/"; rm -f "$dir/.about"
+  say "Your copy is in $dir"
+  md <"$dir/README.md"
+}
+
+cmd_doctor() { bash "$ROOT/lib/doctor.sh"; }
+
+cmd_wipe() {
+  if [ "${LAB_ISOLATED:-}" != 1 ]; then
+    die "\"lab wipe\" empties the whole Docker engine, so it only runs inside the practice container (Codespaces or VS Code's \"Reopen in Container\"). Here, use ${B}lab reset${N} for one exercise."
+  fi
+  need_docker
+  say "This removes every container, image, volume, network and swarm in this practice environment, then downloads the base images again. Your files stay."
+  if [ "${1:-}" != -y ]; then ask "Empty it?" n || return 0; fi
+  docker swarm leave --force >/dev/null 2>&1
+  docker ps -aq | xargs -r docker rm -f >/dev/null
+  docker system prune --all --volumes --force >/dev/null
+  docker volume ls -q | xargs -r docker volume rm >/dev/null
+  bash "$ROOT/lib/pull-images.sh"
+}
+
+cmd_help() {
+  cat <<EOF
+
+${B}lab${N}: practise Docker, one exercise at a time
+
+  ${B}lab list${N}                 all exercises, and which you've done
+  ${B}lab start${N} [name]         start one, or the next one if you give no name
+  ${B}lab task${N}                 read the task again
+  ${B}lab hint${N}                 one hint at a time
+  ${B}lab check${N}                see if your result works
+  ${B}lab solution${N}             a full worked answer (add --apply to watch it run)
+  ${B}lab reset${N}                start this exercise over
+  ${B}lab status${N}               how far you are
+
+  ${B}lab play${N} [app] [name]    copy a sample app and experiment freely
+  ${B}lab clean${N} [name]         remove what an exercise left on the engine, keep your files
+  ${B}lab doctor${N}               check that the environment is healthy
+  ${B}lab wipe${N}                 empty the practice engine completely (practice container only)
+
+A name can be the exercise's name or its number from "lab list".
+EOF
+}
+
+mkdir -p "$WORK_ROOT"
+cmd=${1:-help}; [ $# -gt 0 ] && shift
+case $cmd in
+  list | ls) cmd_list ;;
+  start | next) cmd_start "$@" ;;
+  task) cmd_task "$@" ;;
+  hint) cmd_hint "$@" ;;
+  check) cmd_check "$@" ;;
+  solution) cmd_solution "$@" ;;
+  reset) cmd_reset "$@" ;;
+  clean) cmd_clean "$@" ;;
+  status | progress) cmd_status ;;
+  play) cmd_play "$@" ;;
+  doctor) cmd_doctor ;;
+  wipe) cmd_wipe "$@" ;;
+  # For the shell function in lib/shell.sh, so that "lab start" can take you to the folder.
+  _dir) [ "${1:-}" = play ] && { ls -td "$WORK_ROOT"/play/*/ 2>/dev/null | head -1; } || { c=$(current); [ -n "$c" ] && echo "$WORK_ROOT/$c"; } ;;
+  help | -h | --help) cmd_help ;;
+  *) die "\"$cmd\" isn't a lab command. Run ${B}lab help${N}." ;;
+esac

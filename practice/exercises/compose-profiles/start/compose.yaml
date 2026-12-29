@@ -1,0 +1,20 @@
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+
+  cache:
+    image: redis:8-alpine
+
+  inspector:
+    image: redis:8-alpine
+    command: redis-cli -h cache monitor
+    depends_on:
+      - cache
+
+  load-test:
+    image: alpine:3.25
+    command: sh -c 'for i in $$(seq 100); do wget -qO- http://web > /dev/null; done; echo done'
+    depends_on:
+      - web

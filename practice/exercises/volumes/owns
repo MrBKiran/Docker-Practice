@@ -1,0 +1,3 @@
+container notes-db
+container notes-db-2
+volume notes-data

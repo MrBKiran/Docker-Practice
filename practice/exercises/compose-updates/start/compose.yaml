@@ -1,0 +1,13 @@
+services:
+  web:
+    image: shop-page:1.0
+    ports:
+      - "8080:80"
+
+  worker:
+    image: alpine:3.25
+    command: sh -c 'while true; do echo working; sleep 5; done'
+
+  cache:
+    image: redis:8-alpine
+    command: redis-server --save ""

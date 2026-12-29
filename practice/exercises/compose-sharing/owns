@@ -1,0 +1,4 @@
+compose compose-sharing
+compose shop-app
+container sharing-registry
+image localhost:5000/shop-page:1.0

@@ -1,0 +1,5 @@
+services:
+  api:
+    image: traefik/whoami:latest
+    deploy:
+      replicas: 1

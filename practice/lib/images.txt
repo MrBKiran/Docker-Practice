@@ -1,0 +1,14 @@
+# The images that the exercises start from. They're downloaded when the environment is made.
+hello-world:latest
+alpine:3.25
+nginx:alpine
+traefik/whoami:latest
+redis:8-alpine
+postgres:18-alpine
+python:3.14-alpine
+python:3.14-slim
+node:24-alpine
+golang:1.27-alpine
+registry:3
+docker:29-cli
+docker:29-dind

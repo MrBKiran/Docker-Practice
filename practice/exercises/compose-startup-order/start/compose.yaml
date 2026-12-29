@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_PASSWORD: practice
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+
+  report:
+    image: postgres:18-alpine
+    depends_on:
+      - db
+    environment:
+      PGPASSWORD: practice
+    command: >
+      sh -c 'psql -h db -U postgres -tAc "SELECT count(*) FROM lamps" && echo "report is ready" && exec sleep 86400'

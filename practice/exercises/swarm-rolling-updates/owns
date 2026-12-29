@@ -1,0 +1,5 @@
+service shop
+swarm -
+image shop:1
+image shop:2
+image shop:3

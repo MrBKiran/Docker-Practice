@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notes</title>
+    <style>
+      body { font: 18px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+      input { font: inherit; padding: 0.4rem; width: 70%; }
+      button { font: inherit; padding: 0.4rem 0.8rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Notes</h1>
+    <form><input name="text" placeholder="A new note" required /> <button>Add</button></form>
+    <ul></ul>
+    <script>
+      const list = document.querySelector("ul");
+      const form = document.querySelector("form");
+      async function show() {
+        const notes = await (await fetch("/api/notes")).json();
+        list.replaceChildren(...notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
+      }
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        await fetch("/api/notes", { method: "POST", body: form.text.value });
+        form.reset();
+        show();
+      };
+      show();
+    </script>
+  </body>
+</html>

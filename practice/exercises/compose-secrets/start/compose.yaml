@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_PASSWORD: lamp-post-42
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 1s
+      retries: 30
+
+  report:
+    image: postgres:18-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: lamp-post-42
+    command: >
+      sh -c 'psql -h db -U postgres -tAc "SELECT current_user" && echo "logged in" && exec sleep 86400'
+
+volumes:
+  db-data:

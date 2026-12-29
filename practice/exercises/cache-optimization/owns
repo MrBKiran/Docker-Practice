@@ -1,0 +1,3 @@
+container fast-app
+image fast-app:1.0
+image fast-app:check

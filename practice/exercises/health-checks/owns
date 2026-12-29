@@ -1,0 +1,3 @@
+container guarded
+container guarded-check
+image guarded:1.0

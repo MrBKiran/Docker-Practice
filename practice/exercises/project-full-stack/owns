@@ -1,0 +1,3 @@
+compose project-full-stack
+image project-full-stack-web
+image project-full-stack-api

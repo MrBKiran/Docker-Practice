@@ -1,0 +1,4 @@
+container node1
+container node2
+container node3
+network swarm-lab

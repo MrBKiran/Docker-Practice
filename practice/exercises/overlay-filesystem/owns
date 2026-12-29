@@ -1,0 +1,6 @@
+container red
+container green
+container blue
+container light
+volume atlas-data
+image atlas:1.0

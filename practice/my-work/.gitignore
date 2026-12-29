@@ -1,0 +1,15 @@
+# Your work is kept in Git, so you can save it with commit and push.
+# These things stay out: earlier versions, secrets you made for an exercise, and big or generated files.
+.old/
+.swarm
+.hints-*
+.env
+*password*.txt
+token.txt
+ship_key.txt
+certs/
+*.tar
+*.tar.gz
+*.raw
+oci/
+out/

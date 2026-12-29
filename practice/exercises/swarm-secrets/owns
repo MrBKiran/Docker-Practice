@@ -1,0 +1,4 @@
+service reader
+secret api_key_v1
+secret api_key_v2
+swarm -

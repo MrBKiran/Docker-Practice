@@ -1,0 +1,3 @@
+container small
+image big:1.0
+image small:1.0

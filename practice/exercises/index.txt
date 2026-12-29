@@ -1,0 +1,102 @@
+# group | level | id | title
+# One exercise a line, in learning order. The id is also the id of the lesson on the website.
+
+What Docker is | beginner | why-containers | Run software you haven't installed
+What Docker is | beginner | containers-vs-vms | Find a container's process on the machine
+What Docker is | beginner | architecture | Talk to the Docker daemon yourself
+What Docker is | beginner | first-run | Run your first containers
+What Docker is | beginner | images-and-containers | Three containers from one image
+
+Running containers | beginner | container-lifecycle | Four containers in four states
+Running containers | beginner | exec-and-attach | Find the note inside a running container
+Running containers | beginner | publish-ports | Put two web servers online
+Running containers | beginner | environment-variables | One image, two personalities
+Running containers | beginner | logs-and-inspect | Find out why a container won't start
+Running containers | beginner | stop-signals | Make an app stop cleanly
+Running containers | beginner | restart-policies | Bring containers back by themselves
+Running containers | beginner | clean-up | Clear out a mess without losing data
+
+Building images | beginner | image-layers | Find the layer that wastes space
+Building images | beginner | tags-and-digests | Name an image, then pin it
+Building images | beginner | registries | Push to your own registry
+Building images | beginner | dockerfile-basics | Write your first Dockerfile
+Building images | beginner | build-context | Keep secrets and clutter out of an image
+Building images | beginner | copy-and-workdir | Put files where they belong
+Building images | beginner | cmd-and-entrypoint | Turn an image into a command
+Building images | beginner | arg-and-env | Build two versions from one Dockerfile
+Building images | beginner | image-config | Give an image sensible defaults
+Building images | beginner | build-cache | Predict what Docker rebuilds
+Building images | beginner | cache-optimization | Make a slow rebuild fast
+Building images | beginner | multi-stage-builds | Shrink an image to a tenth
+Building images | beginner | base-images | Change and pin a base image
+Building images | beginner | project-package-an-app | Project: package an app from nothing
+
+Storage | intermediate | container-data | Rescue a file from a stopped container
+Storage | intermediate | volumes | Keep a database when its container goes
+Storage | intermediate | bind-mounts | Edit a live website from your folder
+Storage | intermediate | tmpfs-and-image-mounts | Mount memory, and mount an image
+Storage | intermediate | volume-backup | Back up a volume and restore it
+
+Networking | intermediate | bridge-network | Build a network with your own addresses
+Networking | intermediate | container-dns | Let containers find each other by name
+Networking | intermediate | network-isolation | Keep the database out of reach
+Networking | intermediate | port-publishing-nat | Hide an admin page from the outside
+Networking | intermediate | host-and-none-networks | Cut a container off, and share a network
+
+Docker Compose | intermediate | compose-basics | Start two containers with one file
+Docker Compose | intermediate | compose-networking | Split a Compose app into two networks
+Docker Compose | intermediate | compose-startup-order | Wait until the database is ready
+Docker Compose | intermediate | compose-environment | Settings from a .env file
+Docker Compose | intermediate | compose-profiles | Tools that only start when you ask
+Docker Compose | intermediate | compose-watch | See code changes without a rebuild
+Docker Compose | intermediate | compose-multiple-files | One app, two environments
+Docker Compose | intermediate | compose-secrets | Take the password out of the variables
+Docker Compose | intermediate | compose-hooks-and-jobs | Prepare the data before the app starts
+Docker Compose | intermediate | compose-updates | Update one service and scale another
+Docker Compose | intermediate | compose-sharing | Publish a Compose app to a registry
+Docker Compose | intermediate | project-full-stack | Project: a complete app with Compose
+
+Advanced builds | professional | buildkit-graph | Build two things at the same time
+Advanced builds | professional | builders-and-drivers | Create and use your own builder
+Advanced builds | professional | build-mounts | Keep the download cache between builds
+Advanced builds | professional | build-secrets | Use a token without leaking it
+Advanced builds | professional | named-contexts | Build from two folders, and stop at a target
+Advanced builds | professional | multi-platform | One image for Intel and ARM
+Advanced builds | professional | cache-backends | Share the build cache through a registry
+Advanced builds | professional | exporters | Get files out of a build
+Advanced builds | professional | bake | Build several images with one command
+Advanced builds | professional | build-checks | Fix what the build checks find
+Advanced builds | professional | attestations | Attach proof of what is in an image
+Advanced builds | professional | reproducible-builds | Build the same image twice
+Advanced builds | professional | ci-pipeline | Write a pipeline that stops bad images
+
+Under the hood | professional | namespaces | Debug a container that has no shell
+Under the hood | professional | resource-limits | Limit memory, processor and processes
+Under the hood | professional | overlay-filesystem | Catch a copy-on-write in the act
+Under the hood | professional | image-manifest | Take an image apart by hand
+Under the hood | professional | container-runtimes | Find what really runs your container
+
+Security | professional | docker-socket | See why the socket means full control
+Security | professional | non-root-user | Run an app without root
+Security | professional | capabilities | Give a container a single privilege
+Security | professional | seccomp-apparmor | Forbid a system call
+Security | professional | rootless-and-userns | Make root in a container harmless
+Security | professional | locked-down-container | Lock a container down completely
+
+Running in production | professional | health-checks | Notice an app that hangs
+Running in production | professional | logging-drivers | Stop logs from filling the disk
+Running in production | professional | daemon-config | Configure a Docker daemon
+Running in production | professional | contexts-and-remote | Control another Docker host
+Running in production | professional | monitoring | Find the container that eats the memory
+Running in production | professional | testcontainers | Test against a real database
+Running in production | professional | project-incident | Project: repair a broken app under pressure
+
+Swarm: many machines | professional | swarm-nodes | Join three machines into a cluster
+Swarm: many machines | professional | swarm-services | Run a service that heals itself
+Swarm: many machines | professional | swarm-raft | Lose a manager and carry on
+Swarm: many machines | professional | swarm-rolling-updates | Update without downtime, and roll back
+Swarm: many machines | professional | swarm-ingress | Reach a service through any machine
+Swarm: many machines | professional | overlay-networks | A network across machines
+Swarm: many machines | professional | swarm-secrets | Rotate a secret in a running service
+Swarm: many machines | professional | swarm-stacks | Deploy a stack and empty a machine
+Swarm: many machines | professional | project-ship-it | Project: from code to a running stack

@@ -1,0 +1,7 @@
+services:
+  web:
+    image: localhost:5000/shop-page:1.0
+    ports:
+      - "8080:80"
+    volumes:
+      - ./notes:/usr/share/nginx/html/notes:ro

@@ -1,0 +1,2 @@
+container cache-registry
+image localhost:5000/slow-app:1.0

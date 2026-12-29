@@ -1,0 +1,2 @@
+container my-registry
+image localhost:5000/team/web:1.0

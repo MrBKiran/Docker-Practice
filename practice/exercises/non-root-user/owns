@@ -1,0 +1,3 @@
+container careful
+volume careful-data
+image careful:1.0

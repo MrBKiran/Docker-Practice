@@ -1,0 +1,8 @@
+container keep-me
+container old-1
+container old-2
+container old-3
+image junk:1
+image junk:2
+volume junk-data
+volume keep-data

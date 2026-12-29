@@ -1,0 +1,3 @@
+compose project-incident
+image project-incident-api
+image project-incident-worker

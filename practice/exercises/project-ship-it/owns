@@ -1,0 +1,6 @@
+stack ship
+container ship-registry
+swarm -
+image localhost:5000/ship:1.0
+image localhost:5000/ship:1.1
+image localhost:5000/ship:2.0-broken

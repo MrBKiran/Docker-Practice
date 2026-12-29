@@ -1,0 +1,3 @@
+container greeter-1
+container greeter-2
+image greeter:1.0

@@ -1,0 +1,2 @@
+container proof-registry
+image localhost:5000/proven:1.0

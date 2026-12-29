@@ -1,0 +1,4 @@
+image bake-web:2.0
+image bake-worker:2.0
+image bake-web:dev
+image bake-worker:dev
