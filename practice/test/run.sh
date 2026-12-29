@@ -36,7 +36,8 @@ for id; do
     elif ! "$LAB" check "$id"; then result="check fails after the solution"
     fi
     "$LAB" clean "$id"
-    after=$(state | sort)
+    # Some things take a moment to go away by themselves, such as the tasks of a removed service.
+    for _ in $(seq 20); do after=$(state | sort); [ "$before" = "$after" ] && break; sleep 1; done
     if [ "$result" = ok ] && [ "$before" != "$after" ]; then result="left something behind"; diff <(echo "$before") <(echo "$after"); fi
   } >"$log" 2>&1 </dev/null
   [ "$result" = ok ] || bad=$((bad + 1))
