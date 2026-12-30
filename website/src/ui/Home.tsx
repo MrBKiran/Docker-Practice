@@ -6,7 +6,7 @@ import { MODULE_PAINT, Yard } from '../engine/yard';
 import { paint } from '../engine/theme';
 import { forget, LESSONS, nextUp, useProgress } from './store';
 
-const HERO = { az: 27, el: 27 };
+const HERO = { az: 24, el: 33 };
 
 export function Home({ stage }: { stage: Stage | null }) {
   const p = useProgress();

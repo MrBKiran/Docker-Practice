@@ -48,7 +48,7 @@ export class Yard {
   constructor() {
     const rows = course.levels.map((l) => course.modules.filter((m) => m.level === l.id));
     const high = [3, 3, 4];
-    const z = [2.6, -0.4, -3.4];
+    const z = [3.5, -0.4, -4.3];
     rows.forEach((mods, r) => {
       const widths = mods.map((m) => Math.ceil(m.lessons.length / high[r]) * (BOX.w + GAP) - GAP);
       const total = widths.reduce((a, b) => a + b, 0) + BAY * (mods.length - 1);
@@ -85,7 +85,7 @@ export class Yard {
     const steel = new THREE.MeshPhysicalMaterial({ color: PAINTS.yellow, roughness: 0.45, clearcoat: 0.3 });
     const dark = new THREE.MeshStandardMaterial({ color: PAINTS.ink, roughness: 0.5, metalness: 0.4 });
     const bar = (w: number, h: number, d: number, x: number, y: number, zz: number, m: THREE.Material = steel, p: THREE.Object3D = this.crane) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, zz); q.castShadow = true; q.receiveShadow = true; p.add(q); return q; };
-    const H = 5.4; const zf = 4.1; const zb = -4.6;
+    const H = 5.4; const zf = 5; const zb = -5.5;
     for (const zz of [zf, zb]) { for (const x of [-1.25, 1.25]) { bar(0.17, H, 0.17, x, H / 2, zz); bar(0.42, 0.22, 0.42, x, 0.11, zz, dark); } bar(2.67, 0.17, 0.17, 0, H, zz); bar(2.67, 0.13, 0.13, 0, 1.1, zz); }
     for (const x of [-0.62, 0.62]) bar(0.2, 0.3, zf - zb + 1.4, x, H + 0.2, (zf + zb) / 2);
     bar(1.5, 0.26, 0.9, 0, 0.42, 0, dark, this.trolley);
@@ -126,7 +126,7 @@ export class Yard {
     const b = this.berths[this.next];
     const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
     this.crane.position.x = b.at.x;
-    this.trolley.position.z = b.at.z + (3.2 - b.at.z) * e;
+    this.trolley.position.z = b.at.z + (4.1 - b.at.z) * e;
     const rest = b.at.y; const up = 3.1;
     const y = rest + (up - rest) * Math.min(1, e * 1.35);
     const local = y - this.trolley.position.y;

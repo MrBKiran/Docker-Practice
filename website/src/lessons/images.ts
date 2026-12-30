@@ -72,7 +72,7 @@ export const lessons: Record<string, LessonDef> = {
       k.image('a', ['base', 'node 24.1'], { at: [-2.6, 0, 0], w: 2.4, d: 1.5, h: 0.4 });
       k.image('b', ['base', 'node 24.2'], { at: [2.6, 0, 0], w: 2.4, d: 1.5, h: 0.4, paint: 'teal', hidden: true });
       k.block('t', '24-slim', { at: [-2.6, 1.05, 0.5], w: 1.5, h: 0.5, d: 0.16, paint: 'yellow', hidden: true });
-      k.block('da', 'sha256:1c4eef65...', { at: [-2.6, 0, 1.4], w: 2.6, h: 0.45, d: 0.2, paint: 'ink', hidden: true });
+      k.block('da', 'sha256:57701ab7...', { at: [-2.6, 0, 1.4], w: 2.6, h: 0.45, d: 0.2, paint: 'ink', hidden: true });
       k.block('db', 'sha256:9ed53fd3...', { at: [2.6, 0, 1.4], w: 2.6, h: 0.45, d: 0.2, paint: 'ink', hidden: true });
     },
     steps: [
@@ -99,14 +99,14 @@ export const lessons: Record<string, LessonDef> = {
       {
         title: 'A digest never moves',
         text: 'Every image also has a digest, a hash calculated from its contents. Change one byte and the digest is different. Asking by digest always gives you exactly that image.',
-        code: file('Dockerfile', 'FROM node:24-slim@sha256:1c4eef651f65e2f7daee7ee785882ac164b02b78fb74503052a26dc061c90474', 1),
+        code: file('Dockerfile', 'FROM node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202', 1),
         view: { frame: ['a1', 'a2', 't', 'b1', 'b2', 'da', 'db'] },
         run: (s) => s.tag('t', '').show(['da', 'db'], { from: 'rise', stagger: 0.2 }).then().pulse('da').tag('a2', 'Pinned for good', 'good'),
       },
       {
         title: 'Which one to use',
         text: 'Use a specific tag such as 24-slim while you work. Pin the digest where the result must be repeatable, such as production builds. A pinned image gets no fixes by itself, so let a tool such as Dependabot propose the updates.',
-        code: file('Dockerfile', '# easy to read, may change\nFROM node:24-slim\n\n# always the same image\nFROM node:24-slim@sha256:1c4eef65...', 2, 5),
+        code: file('Dockerfile', '# easy to read, may change\nFROM node:24-slim\n\n# always the same image\nFROM node:24-slim@sha256:57701ab7...', 2, 5),
         view: { frame: ['a1', 'a2', 't', 'b1', 'b2', 'da', 'db'] },
         run: (s) => s.tag('a2', 'Repeatable, you update it', 'good').tag('t', 'Convenient, updates itself', 'info'),
       },

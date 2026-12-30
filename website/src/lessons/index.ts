@@ -13,6 +13,9 @@ const modules: Record<string, () => Promise<Bundle>> = {
   buildkit: () => import('./buildkit'),
   internals: () => import('./internals'),
   security: () => import('./security'),
+  production: () => import('./production'),
+  swarm: () => import('./swarm'),
+  platform: () => import('./platform'),
 };
 
 export async function loadLesson(module: string, id: string): Promise<LessonDef> {

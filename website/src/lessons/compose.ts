@@ -477,13 +477,13 @@ export const lessons: Record<string, LessonDef> = {
       {
         title: 'Jobs: work that runs once',
         text: 'A job runs to its end and is not kept alive like a service. You start it when you need it, and Docker keeps a record of the result.',
-        code: file('compose.yaml', 'jobs:\n  backup:\n    image: postgres:18\n    command: ["sh", "-c", "pg_dump ... > /backups/shop.sql"]', 1, 2),
+        code: file('compose.yaml', 'jobs:\n  backup:\n    image: postgres:18\n    command: ["sh", "-c", "pg_dump ... > /backups/shop.sql"]\n    triggers:\n      manual: true', 2, 6),
         run: (s) => s.tag('h', '').hide('h').show('job', { from: 'drop' }).then().start('job').send(['db', 'job.p'], { shape: 'box', color: 'green', dur: 1.1 }).then().stop('job').tag('job', 'Done, code 0', 'good'),
       },
       {
         title: 'On a schedule',
         text: 'A job can also carry a cron schedule, and Docker Engine starts it even when no terminal is open. Jobs are experimental: they need a recent Engine and Compose, and you have to switch on an extension in the daemon first.',
-        code: file('/etc/docker/daemon.json', '{\n  "extensions": {\n    "enable": ["org.mobyproject.jobs.v0"]\n  }\n}', 3),
+        code: file('compose.yaml', '# daemon.json needs: "extensions": { "enable": ["org.mobyproject.jobs.v0"] }\njobs:\n  backup:\n    image: postgres:18\n    command: ["sh", "-c", "pg_dump ... > /backups/shop.sql"]\n    triggers:\n      schedule:\n        - cron: "0 3 * * *"', 1, 8),
         run: (s) => s.tag('job', '').show('clk', { from: 'drop' }).tag('clk', 'Every night at 3', 'info').then().start('job').then(0.6).stop('job').then(0.4).start('job').then(0.6).stop('job'),
       },
     ],
