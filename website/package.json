@@ -1,0 +1,31 @@
+{
+  "name": "docker-in-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Learn Docker from beginner to professional through 3D lessons",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "check:docs": "node scripts/check-docs-links.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/red-hat-mono": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

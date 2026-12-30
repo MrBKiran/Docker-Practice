@@ -1,0 +1,129 @@
+{
+  "levels": [
+    {"id": "beginner", "title": "Beginner"},
+    {"id": "intermediate", "title": "Intermediate"},
+    {"id": "professional", "title": "Professional"}
+  ],
+  "modules": [
+    {"id": "basics", "level": "beginner", "title": "What Docker is", "lessons": [
+      {"id": "why-containers", "title": "Why containers exist", "docs": ["/learn/content/what-is-a-container/"]},
+      {"id": "containers-vs-vms", "title": "Containers and virtual machines", "docs": ["/learn/content/what-is-a-container/"]},
+      {"id": "architecture", "title": "Client, daemon and registry", "docs": ["/engine/", "/reference/cli/dockerd/"]},
+      {"id": "first-run", "title": "What docker run does", "docs": ["/learn/content/run-your-first-container/", "/reference/cli/docker/container/run/"]},
+      {"id": "images-and-containers", "title": "One image, many containers", "docs": ["/learn/content/what-is-a-container/", "/engine/storage/drivers/"]},
+      {"id": "docker-desktop", "title": "Docker on Windows and Mac", "docs": ["/desktop/", "/desktop/features/wsl/"]}
+    ]},
+    {"id": "containers", "level": "beginner", "title": "Running containers", "lessons": [
+      {"id": "container-lifecycle", "title": "The life of a container", "docs": ["/reference/cli/docker/container/"]},
+      {"id": "exec-and-attach", "title": "Foreground, background and exec", "docs": ["/engine/containers/run/", "/reference/cli/docker/container/exec/"]},
+      {"id": "publish-ports", "title": "Publishing a port", "docs": ["/learn/content/run-your-first-container/", "/engine/network/port-publishing/"]},
+      {"id": "environment-variables", "title": "Configuring with environment variables", "docs": ["/reference/cli/docker/container/run/"]},
+      {"id": "logs-and-inspect", "title": "Looking inside: logs, inspect, stats", "docs": ["/engine/logging/", "/reference/cli/docker/inspect/"]},
+      {"id": "stop-signals", "title": "PID 1 and stopping cleanly", "docs": ["/reference/cli/docker/container/stop/", "/engine/containers/multi-service_container/"]},
+      {"id": "restart-policies", "title": "Restart policies", "docs": ["/engine/containers/start-containers-automatically/"]},
+      {"id": "clean-up", "title": "Cleaning up", "docs": ["/engine/manage-resources/pruning/"]}
+    ]},
+    {"id": "images", "level": "beginner", "title": "Building images", "lessons": [
+      {"id": "image-layers", "title": "Layers and copy-on-write", "docs": ["/engine/storage/drivers/", "/learn/content/how-image-layers-and-the-build-cache-work/"]},
+      {"id": "tags-and-digests", "title": "Names, tags and digests", "docs": ["/reference/cli/docker/image/tag/", "/build/building/best-practices/"]},
+      {"id": "registries", "title": "Pushing and pulling", "docs": ["/learn/content/share-your-image-on-docker-hub/", "/docker-hub/"]},
+      {"id": "dockerfile-basics", "title": "Your first Dockerfile", "docs": ["/build/concepts/dockerfile/", "/learn/content/write-your-first-dockerfile/"]},
+      {"id": "build-context", "title": "The build context", "docs": ["/build/concepts/context/"]},
+      {"id": "copy-and-workdir", "title": "WORKDIR, COPY and ADD", "docs": ["/reference/dockerfile/"]},
+      {"id": "cmd-and-entrypoint", "title": "RUN, CMD and ENTRYPOINT", "docs": ["/reference/dockerfile/"]},
+      {"id": "arg-and-env", "title": "Build arguments and variables", "docs": ["/build/building/variables/"]},
+      {"id": "image-config", "title": "Settings an image carries", "docs": ["/reference/dockerfile/"]},
+      {"id": "build-cache", "title": "How the build cache works", "docs": ["/build/cache/", "/build/cache/invalidation/"]},
+      {"id": "cache-optimization", "title": "Ordering a Dockerfile for speed", "docs": ["/build/cache/optimize/"]},
+      {"id": "multi-stage-builds", "title": "Multi-stage builds", "docs": ["/build/building/multi-stage/"]},
+      {"id": "base-images", "title": "Choosing a base image", "docs": ["/build/building/base-images/", "/build/building/best-practices/"]}
+    ]},
+    {"id": "storage", "level": "intermediate", "title": "Storage", "lessons": [
+      {"id": "container-data", "title": "Why container data disappears", "docs": ["/engine/storage/"]},
+      {"id": "volumes", "title": "Volumes", "docs": ["/engine/storage/volumes/"]},
+      {"id": "bind-mounts", "title": "Bind mounts", "docs": ["/engine/storage/bind-mounts/"]},
+      {"id": "tmpfs-and-image-mounts", "title": "tmpfs and image mounts", "docs": ["/engine/storage/tmpfs/", "/engine/storage/image-mounts/"]},
+      {"id": "volume-backup", "title": "Backing up and sharing volumes", "docs": ["/engine/storage/volumes/"]}
+    ]},
+    {"id": "networking", "level": "intermediate", "title": "Networking", "lessons": [
+      {"id": "bridge-network", "title": "The bridge network", "docs": ["/engine/network/", "/engine/network/drivers/bridge/"]},
+      {"id": "container-dns", "title": "Finding containers by name", "docs": ["/engine/network/", "/engine/network/drivers/bridge/"]},
+      {"id": "network-isolation", "title": "Separating networks", "docs": ["/engine/network/"]},
+      {"id": "port-publishing-nat", "title": "Ports, NAT and the firewall", "docs": ["/engine/network/port-publishing/", "/engine/network/packet-filtering-firewalls/"]},
+      {"id": "host-and-none-networks", "title": "Host, none and shared networking", "docs": ["/engine/network/drivers/host/", "/engine/network/drivers/none/"]},
+      {"id": "macvlan-ipvlan", "title": "Macvlan and ipvlan", "docs": ["/engine/network/drivers/macvlan/", "/engine/network/drivers/ipvlan/"]}
+    ]},
+    {"id": "compose", "level": "intermediate", "title": "Docker Compose", "lessons": [
+      {"id": "compose-basics", "title": "One file for the whole app", "docs": ["/compose/intro/compose-application-model/", "/compose/gettingstarted/"]},
+      {"id": "compose-networking", "title": "Networking in Compose", "docs": ["/compose/how-tos/networking/"]},
+      {"id": "compose-startup-order", "title": "Startup order", "docs": ["/compose/how-tos/startup-order/"]},
+      {"id": "compose-environment", "title": "Variables and .env files", "docs": ["/compose/how-tos/environment-variables/set-environment-variables/", "/compose/how-tos/environment-variables/envvars-precedence/"]},
+      {"id": "compose-profiles", "title": "Profiles", "docs": ["/compose/how-tos/profiles/"]},
+      {"id": "compose-watch", "title": "Compose Watch", "docs": ["/compose/how-tos/file-watch/"]},
+      {"id": "compose-multiple-files", "title": "Merge, extend and include", "docs": ["/compose/how-tos/multiple-compose-files/"]},
+      {"id": "compose-secrets", "title": "Secrets and configs", "docs": ["/compose/how-tos/use-secrets/", "/reference/compose-file/configs/"]},
+      {"id": "compose-hooks-and-jobs", "title": "Init containers, hooks and jobs", "docs": ["/compose/how-tos/init-containers/", "/compose/how-tos/lifecycle/", "/compose/how-tos/jobs/"]},
+      {"id": "compose-updates", "title": "Updating and scaling", "docs": ["/compose/how-tos/production/", "/reference/cli/docker/compose/up/"]},
+      {"id": "compose-sharing", "title": "Publishing and converting an app", "docs": ["/compose/how-tos/oci-artifact/", "/compose/bridge/"]}
+    ]},
+    {"id": "buildkit", "level": "professional", "title": "Advanced builds", "lessons": [
+      {"id": "buildkit-graph", "title": "BuildKit runs a graph", "docs": ["/build/buildkit/", "/build/concepts/overview/"]},
+      {"id": "builders-and-drivers", "title": "Builders and drivers", "docs": ["/build/builders/", "/build/builders/drivers/"]},
+      {"id": "build-mounts", "title": "Cache and bind mounts", "docs": ["/build/cache/optimize/", "/reference/dockerfile/"]},
+      {"id": "build-secrets", "title": "Secrets during a build", "docs": ["/build/building/secrets/"]},
+      {"id": "named-contexts", "title": "Named contexts and build targets", "docs": ["/build/concepts/context/", "/build/building/multi-stage/"]},
+      {"id": "multi-platform", "title": "Multi-platform images", "docs": ["/build/building/multi-platform/"]},
+      {"id": "cache-backends", "title": "Sharing the cache", "docs": ["/build/cache/backends/"]},
+      {"id": "exporters", "title": "Where a build ends up", "docs": ["/build/exporters/"]},
+      {"id": "bake", "title": "Bake", "docs": ["/build/bake/introduction/"]},
+      {"id": "build-checks", "title": "Build checks and policies", "docs": ["/build/checks/", "/build/policies/intro/"]},
+      {"id": "attestations", "title": "SBOM and provenance", "docs": ["/build/metadata/attestations/"]},
+      {"id": "reproducible-builds", "title": "Reproducible builds", "docs": ["/build/building/reproducible-builds/"]},
+      {"id": "ci-pipeline", "title": "Building in CI", "docs": ["/build/ci/", "/build/ci/github-actions/"]}
+    ]},
+    {"id": "internals", "level": "professional", "title": "Under the hood", "lessons": [
+      {"id": "namespaces", "title": "Namespaces", "docs": ["/engine/security/"]},
+      {"id": "resource-limits", "title": "Memory and CPU limits", "docs": ["/engine/containers/resource_constraints/"]},
+      {"id": "overlay-filesystem", "title": "The overlay filesystem", "docs": ["/engine/storage/drivers/overlayfs-driver/"]},
+      {"id": "image-manifest", "title": "What an image is made of", "docs": ["/engine/storage/containerd/", "/build/building/multi-platform/"]},
+      {"id": "container-runtimes", "title": "containerd, shim and runc", "docs": ["/engine/daemon/alternative-runtimes/"]}
+    ]},
+    {"id": "security", "level": "professional", "title": "Security", "lessons": [
+      {"id": "docker-socket", "title": "Who can control the daemon", "docs": ["/engine/security/", "/engine/security/protect-access/"]},
+      {"id": "non-root-user", "title": "Running as a non-root user", "docs": ["/build/building/best-practices/", "/reference/dockerfile/"]},
+      {"id": "capabilities", "title": "Linux capabilities", "docs": ["/engine/security/", "/engine/containers/run/"]},
+      {"id": "seccomp-apparmor", "title": "Seccomp and AppArmor", "docs": ["/engine/security/seccomp/", "/engine/security/apparmor/"]},
+      {"id": "rootless-and-userns", "title": "Rootless mode and user namespaces", "docs": ["/engine/security/rootless/", "/engine/security/userns-remap/"]},
+      {"id": "locked-down-container", "title": "Locking a container down", "docs": ["/reference/cli/docker/container/run/"]},
+      {"id": "image-scanning", "title": "Finding vulnerabilities with Scout", "docs": ["/scout/", "/scout/quickstart/"]},
+      {"id": "hardened-images", "title": "Hardened and signed images", "docs": ["/dhi/"]}
+    ]},
+    {"id": "production", "level": "professional", "title": "Running in production", "lessons": [
+      {"id": "health-checks", "title": "Health checks", "docs": ["/reference/dockerfile/"]},
+      {"id": "logging-drivers", "title": "Logging drivers", "docs": ["/engine/logging/configure/"]},
+      {"id": "daemon-config", "title": "Configuring the daemon", "docs": ["/engine/daemon/", "/engine/daemon/live-restore/"]},
+      {"id": "contexts-and-remote", "title": "Contexts and remote hosts", "docs": ["/engine/manage-resources/contexts/", "/engine/security/protect-access/"]},
+      {"id": "monitoring", "title": "Metrics and monitoring", "docs": ["/engine/containers/runmetrics/", "/engine/daemon/prometheus/"]},
+      {"id": "gpu-access", "title": "Giving a container a GPU", "docs": ["/engine/containers/gpu/"]}
+    ]},
+    {"id": "swarm", "level": "professional", "title": "Swarm: many machines", "lessons": [
+      {"id": "swarm-nodes", "title": "Managers and workers", "docs": ["/engine/swarm/key-concepts/", "/engine/swarm/how-swarm-mode-works/nodes/"]},
+      {"id": "swarm-services", "title": "Services and tasks", "docs": ["/engine/swarm/how-swarm-mode-works/services/"]},
+      {"id": "swarm-raft", "title": "How managers agree", "docs": ["/engine/swarm/raft/", "/engine/swarm/admin_guide/"]},
+      {"id": "swarm-rolling-updates", "title": "Rolling updates and rollback", "docs": ["/engine/swarm/swarm-tutorial/rolling-update/", "/engine/swarm/services/"]},
+      {"id": "swarm-ingress", "title": "The routing mesh", "docs": ["/engine/swarm/ingress/"]},
+      {"id": "overlay-networks", "title": "Overlay networks", "docs": ["/engine/network/drivers/overlay/"]},
+      {"id": "swarm-secrets", "title": "Secrets and configs in a swarm", "docs": ["/engine/swarm/secrets/", "/engine/swarm/configs/"]},
+      {"id": "swarm-stacks", "title": "Stacks and node maintenance", "docs": ["/engine/swarm/stack-deploy/", "/engine/swarm/swarm-tutorial/drain-node/"]}
+    ]},
+    {"id": "platform", "level": "professional", "title": "The wider Docker toolbox", "lessons": [
+      {"id": "docker-hub", "title": "Trusted content on Docker Hub", "docs": ["/docker-hub/image-library/trusted-content/", "/docker-hub/usage/"]},
+      {"id": "testcontainers", "title": "Testcontainers", "docs": ["/testcontainers/"]},
+      {"id": "build-cloud", "title": "Build Cloud and Offload", "docs": ["/build-cloud/", "/offload/"]},
+      {"id": "model-runner", "title": "Running AI models", "docs": ["/ai/model-runner/", "/compose/how-tos/models-and-compose/"]},
+      {"id": "sandboxes", "title": "Sandboxes for AI agents", "docs": ["/sandboxes/", "/sandboxes/architecture/"]},
+      {"id": "mcp-toolkit", "title": "MCP Toolkit", "docs": ["/desktop/features/mcp-catalog-and-toolkit/"]},
+      {"id": "organization-controls", "title": "Controls for a whole company", "docs": ["/desktop/enterprise/hardened-desktop/"]}
+    ]}
+  ]
+}
