@@ -54,7 +54,12 @@ Some lessons on the website are about things that this engine doesn't have:
 
 ## What has been tested
 
-The final test run inside the practice container is still under way.
+On 30 December 2026, every exercise was run from start to finish on a real Docker Engine 29.10.2 on Linux, with Compose 5.8.1: set up, checked before any work (which has to fail), solved with the worked answer, checked again (which has to pass), and cleared away.
+
+- **88 of the 89 passed.**
+- **`swarm-ingress` is only partly proven.** The part with `mode=host` works. The routing mesh itself needs the kernel module `ip_vs`, which the test machine didn't have.
+- **The practice container** was built and started from a fresh clone. The `lab` command, one exercise, the playground and `lab wipe` were tried in it, but not all 89 exercises.
+- **Not tried yet:** a real codespace, and Docker Desktop with VS Code on Windows.
 
 To run the tests yourself: `practice/test/run.sh`, or with names after it for only some. It works in a folder of its own and doesn't touch your progress.
 

@@ -1,0 +1,625 @@
+[
+ {
+  "id": "why-containers",
+  "title": "Run software you haven't installed",
+  "group": "What Docker is",
+  "level": "beginner",
+  "start": "lab start why-containers"
+ },
+ {
+  "id": "containers-vs-vms",
+  "title": "Find a container's process on the machine",
+  "group": "What Docker is",
+  "level": "beginner",
+  "start": "lab start containers-vs-vms"
+ },
+ {
+  "id": "architecture",
+  "title": "Talk to the Docker daemon yourself",
+  "group": "What Docker is",
+  "level": "beginner",
+  "start": "lab start architecture"
+ },
+ {
+  "id": "first-run",
+  "title": "Run your first containers",
+  "group": "What Docker is",
+  "level": "beginner",
+  "start": "lab start first-run"
+ },
+ {
+  "id": "images-and-containers",
+  "title": "Three containers from one image",
+  "group": "What Docker is",
+  "level": "beginner",
+  "start": "lab start images-and-containers"
+ },
+ {
+  "id": "container-lifecycle",
+  "title": "Four containers in four states",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start container-lifecycle"
+ },
+ {
+  "id": "exec-and-attach",
+  "title": "Find the note inside a running container",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start exec-and-attach"
+ },
+ {
+  "id": "publish-ports",
+  "title": "Put two web servers online",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start publish-ports"
+ },
+ {
+  "id": "environment-variables",
+  "title": "One image, two personalities",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start environment-variables"
+ },
+ {
+  "id": "logs-and-inspect",
+  "title": "Find out why a container won't start",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start logs-and-inspect"
+ },
+ {
+  "id": "stop-signals",
+  "title": "Make an app stop cleanly",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start stop-signals"
+ },
+ {
+  "id": "restart-policies",
+  "title": "Bring containers back by themselves",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start restart-policies"
+ },
+ {
+  "id": "clean-up",
+  "title": "Clear out a mess without losing data",
+  "group": "Running containers",
+  "level": "beginner",
+  "start": "lab start clean-up"
+ },
+ {
+  "id": "image-layers",
+  "title": "Find the layer that wastes space",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start image-layers"
+ },
+ {
+  "id": "tags-and-digests",
+  "title": "Name an image, then pin it",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start tags-and-digests"
+ },
+ {
+  "id": "registries",
+  "title": "Push to your own registry",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start registries"
+ },
+ {
+  "id": "dockerfile-basics",
+  "title": "Write your first Dockerfile",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start dockerfile-basics"
+ },
+ {
+  "id": "build-context",
+  "title": "Keep secrets and clutter out of an image",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start build-context"
+ },
+ {
+  "id": "copy-and-workdir",
+  "title": "Put files where they belong",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start copy-and-workdir"
+ },
+ {
+  "id": "cmd-and-entrypoint",
+  "title": "Turn an image into a command",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start cmd-and-entrypoint"
+ },
+ {
+  "id": "arg-and-env",
+  "title": "Build two versions from one Dockerfile",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start arg-and-env"
+ },
+ {
+  "id": "image-config",
+  "title": "Give an image sensible defaults",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start image-config"
+ },
+ {
+  "id": "build-cache",
+  "title": "Predict what Docker rebuilds",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start build-cache"
+ },
+ {
+  "id": "cache-optimization",
+  "title": "Make a slow rebuild fast",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start cache-optimization"
+ },
+ {
+  "id": "multi-stage-builds",
+  "title": "Shrink an image to a tenth",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start multi-stage-builds"
+ },
+ {
+  "id": "base-images",
+  "title": "Change and pin a base image",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start base-images"
+ },
+ {
+  "id": "project-package-an-app",
+  "title": "Project: package an app from nothing",
+  "group": "Building images",
+  "level": "beginner",
+  "start": "lab start project-package-an-app"
+ },
+ {
+  "id": "container-data",
+  "title": "Rescue a file from a stopped container",
+  "group": "Storage",
+  "level": "intermediate",
+  "start": "lab start container-data"
+ },
+ {
+  "id": "volumes",
+  "title": "Keep a database when its container goes",
+  "group": "Storage",
+  "level": "intermediate",
+  "start": "lab start volumes"
+ },
+ {
+  "id": "bind-mounts",
+  "title": "Edit a live website from your folder",
+  "group": "Storage",
+  "level": "intermediate",
+  "start": "lab start bind-mounts"
+ },
+ {
+  "id": "tmpfs-and-image-mounts",
+  "title": "Mount memory, and mount an image",
+  "group": "Storage",
+  "level": "intermediate",
+  "start": "lab start tmpfs-and-image-mounts"
+ },
+ {
+  "id": "volume-backup",
+  "title": "Back up a volume and restore it",
+  "group": "Storage",
+  "level": "intermediate",
+  "start": "lab start volume-backup"
+ },
+ {
+  "id": "bridge-network",
+  "title": "Build a network with your own addresses",
+  "group": "Networking",
+  "level": "intermediate",
+  "start": "lab start bridge-network"
+ },
+ {
+  "id": "container-dns",
+  "title": "Let containers find each other by name",
+  "group": "Networking",
+  "level": "intermediate",
+  "start": "lab start container-dns"
+ },
+ {
+  "id": "network-isolation",
+  "title": "Keep the database out of reach",
+  "group": "Networking",
+  "level": "intermediate",
+  "start": "lab start network-isolation"
+ },
+ {
+  "id": "port-publishing-nat",
+  "title": "Hide an admin page from the outside",
+  "group": "Networking",
+  "level": "intermediate",
+  "start": "lab start port-publishing-nat"
+ },
+ {
+  "id": "host-and-none-networks",
+  "title": "Cut a container off, and share a network",
+  "group": "Networking",
+  "level": "intermediate",
+  "start": "lab start host-and-none-networks"
+ },
+ {
+  "id": "compose-basics",
+  "title": "Start two containers with one file",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-basics"
+ },
+ {
+  "id": "compose-networking",
+  "title": "Split a Compose app into two networks",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-networking"
+ },
+ {
+  "id": "compose-startup-order",
+  "title": "Wait until the database is ready",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-startup-order"
+ },
+ {
+  "id": "compose-environment",
+  "title": "Settings from a .env file",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-environment"
+ },
+ {
+  "id": "compose-profiles",
+  "title": "Tools that only start when you ask",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-profiles"
+ },
+ {
+  "id": "compose-watch",
+  "title": "See code changes without a rebuild",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-watch"
+ },
+ {
+  "id": "compose-multiple-files",
+  "title": "One app, two environments",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-multiple-files"
+ },
+ {
+  "id": "compose-secrets",
+  "title": "Take the password out of the variables",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-secrets"
+ },
+ {
+  "id": "compose-hooks-and-jobs",
+  "title": "Prepare the data before the app starts",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-hooks-and-jobs"
+ },
+ {
+  "id": "compose-updates",
+  "title": "Update one service and scale another",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-updates"
+ },
+ {
+  "id": "compose-sharing",
+  "title": "Publish a Compose app to a registry",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start compose-sharing"
+ },
+ {
+  "id": "project-full-stack",
+  "title": "Project: a complete app with Compose",
+  "group": "Docker Compose",
+  "level": "intermediate",
+  "start": "lab start project-full-stack"
+ },
+ {
+  "id": "buildkit-graph",
+  "title": "Build two things at the same time",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start buildkit-graph"
+ },
+ {
+  "id": "builders-and-drivers",
+  "title": "Create and use your own builder",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start builders-and-drivers"
+ },
+ {
+  "id": "build-mounts",
+  "title": "Keep the download cache between builds",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start build-mounts"
+ },
+ {
+  "id": "build-secrets",
+  "title": "Use a token without leaking it",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start build-secrets"
+ },
+ {
+  "id": "named-contexts",
+  "title": "Build from two folders, and stop at a target",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start named-contexts"
+ },
+ {
+  "id": "multi-platform",
+  "title": "One image for Intel and ARM",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start multi-platform"
+ },
+ {
+  "id": "cache-backends",
+  "title": "Share the build cache through a registry",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start cache-backends"
+ },
+ {
+  "id": "exporters",
+  "title": "Get files out of a build",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start exporters"
+ },
+ {
+  "id": "bake",
+  "title": "Build several images with one command",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start bake"
+ },
+ {
+  "id": "build-checks",
+  "title": "Fix what the build checks find",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start build-checks"
+ },
+ {
+  "id": "attestations",
+  "title": "Attach proof of what is in an image",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start attestations"
+ },
+ {
+  "id": "reproducible-builds",
+  "title": "Build the same image twice",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start reproducible-builds"
+ },
+ {
+  "id": "ci-pipeline",
+  "title": "Write a pipeline that stops bad images",
+  "group": "Advanced builds",
+  "level": "professional",
+  "start": "lab start ci-pipeline"
+ },
+ {
+  "id": "namespaces",
+  "title": "Debug a container that has no shell",
+  "group": "Under the hood",
+  "level": "professional",
+  "start": "lab start namespaces"
+ },
+ {
+  "id": "resource-limits",
+  "title": "Limit memory, processor and processes",
+  "group": "Under the hood",
+  "level": "professional",
+  "start": "lab start resource-limits"
+ },
+ {
+  "id": "overlay-filesystem",
+  "title": "Catch a copy-on-write in the act",
+  "group": "Under the hood",
+  "level": "professional",
+  "start": "lab start overlay-filesystem"
+ },
+ {
+  "id": "image-manifest",
+  "title": "Take an image apart by hand",
+  "group": "Under the hood",
+  "level": "professional",
+  "start": "lab start image-manifest"
+ },
+ {
+  "id": "container-runtimes",
+  "title": "Find what really runs your container",
+  "group": "Under the hood",
+  "level": "professional",
+  "start": "lab start container-runtimes"
+ },
+ {
+  "id": "docker-socket",
+  "title": "See why the socket means full control",
+  "group": "Security",
+  "level": "professional",
+  "start": "lab start docker-socket"
+ },
+ {
+  "id": "non-root-user",
+  "title": "Run an app without root",
+  "group": "Security",
+  "level": "professional",
+  "start": "lab start non-root-user"
+ },
+ {
+  "id": "capabilities",
+  "title": "Give a container a single privilege",
+  "group": "Security",
+  "level": "professional",
+  "start": "lab start capabilities"
+ },
+ {
+  "id": "seccomp-apparmor",
+  "title": "Forbid a system call",
+  "group": "Security",
+  "level": "professional",
+  "start": "lab start seccomp-apparmor"
+ },
+ {
+  "id": "rootless-and-userns",
+  "title": "Make root in a container harmless",
+  "group": "Security",
+  "level": "professional",
+  "start": "lab start rootless-and-userns"
+ },
+ {
+  "id": "locked-down-container",
+  "title": "Lock a container down completely",
+  "group": "Security",
+  "level": "professional",
+  "start": "lab start locked-down-container"
+ },
+ {
+  "id": "health-checks",
+  "title": "Notice an app that hangs",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start health-checks"
+ },
+ {
+  "id": "logging-drivers",
+  "title": "Stop logs from filling the disk",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start logging-drivers"
+ },
+ {
+  "id": "daemon-config",
+  "title": "Configure a Docker daemon",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start daemon-config"
+ },
+ {
+  "id": "contexts-and-remote",
+  "title": "Control another Docker host",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start contexts-and-remote"
+ },
+ {
+  "id": "monitoring",
+  "title": "Find the container that eats the memory",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start monitoring"
+ },
+ {
+  "id": "testcontainers",
+  "title": "Test against a real database",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start testcontainers"
+ },
+ {
+  "id": "project-incident",
+  "title": "Project: repair a broken app under pressure",
+  "group": "Running in production",
+  "level": "professional",
+  "start": "lab start project-incident"
+ },
+ {
+  "id": "swarm-nodes",
+  "title": "Join three machines into a cluster",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-nodes"
+ },
+ {
+  "id": "swarm-services",
+  "title": "Run a service that heals itself",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-services"
+ },
+ {
+  "id": "swarm-raft",
+  "title": "Lose a manager and carry on",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-raft"
+ },
+ {
+  "id": "swarm-rolling-updates",
+  "title": "Update without downtime, and roll back",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-rolling-updates"
+ },
+ {
+  "id": "swarm-ingress",
+  "title": "Reach a service through any machine",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-ingress"
+ },
+ {
+  "id": "overlay-networks",
+  "title": "A network across machines",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start overlay-networks"
+ },
+ {
+  "id": "swarm-secrets",
+  "title": "Rotate a secret in a running service",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-secrets"
+ },
+ {
+  "id": "swarm-stacks",
+  "title": "Deploy a stack and empty a machine",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start swarm-stacks"
+ },
+ {
+  "id": "project-ship-it",
+  "title": "Project: from code to a running stack",
+  "group": "Swarm: many machines",
+  "level": "professional",
+  "start": "lab start project-ship-it"
+ }
+]

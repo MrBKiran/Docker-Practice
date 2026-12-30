@@ -40,7 +40,10 @@ pick() {
     want=$(current)
     [ -n "$want" ] || die "Which exercise? Run ${B}lab list${N}, then for example ${B}lab start $(ids | head -1)${N}."
   fi
-  if [[ $want =~ ^[0-9]+$ ]]; then want=$(ids | sed -n "${want}p"); fi
+  if [[ $want =~ ^[0-9]+$ ]]; then
+    want=$(ids | awk -v n="$want" 'NR==n')
+    [ -n "$want" ] || die "The numbers go from 1 to $(ids | wc -l). Run ${B}lab list${N} to see them."
+  fi
   known "$want" && { echo "$want"; return; }
   hits=$(ids | grep -F -- "$want" | head -5)
   if [ -n "$hits" ] && [ "$(wc -l <<<"$hits")" = 1 ]; then echo "$hits"; return; fi

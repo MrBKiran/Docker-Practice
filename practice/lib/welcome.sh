@@ -2,7 +2,7 @@
 # What you see when the practice environment opens.
 cat <<'T'
 
-Welcome. This is a Docker engine of your own, and you can't break anything outside it.
+Welcome. This is a Docker engine of your own, just for practice.
 
   lab start      your next exercise
   lab list       all of them
