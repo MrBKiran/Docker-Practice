@@ -19,7 +19,7 @@ const save = (next: Partial<Progress>) => {
   subs.forEach((f) => f());
 };
 
-export const useProgress = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => state);
+export const useProgress = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => state, () => state);
 
 export const visit = (id: string, step: number) => { if (state.last !== id || state.at[id] !== step) save({ last: id, at: { ...state.at, [id]: step } }); };
 export const finish = (id: string) => { if (!state.done[id]) save({ done: { ...state.done, [id]: 1 } }); };
