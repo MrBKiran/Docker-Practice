@@ -32,6 +32,8 @@ export class Stage {
   /** Called each frame while a scene that is not a lesson is on stage. */
   onFrame: ((dt: number) => boolean) | null = null;
   onSettled: (() => void) | null = null;
+  /** Told once when drawing fails. The clock has stopped by then. */
+  onError: ((e: unknown) => void) | null = null;
 
   constructor(private host: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -109,6 +111,8 @@ export class Stage {
   private current(): Shot { return { pos: this.world.camera.position.clone(), target: this.controls.target.clone() }; }
 
   private reframe(animate: boolean) {
+    // A panel can report its size before the lesson is loaded. The first `go` frames it then.
+    if (!this.world.compiled) return;
     const h = Math.max(this.host.clientHeight, 10);
     const shot = this.world.shot(this.step, this.host.clientWidth / Math.max(h - this.inset, h * 0.4));
     if (animate && this.to) { this.from = this.current(); this.to = shot; this.camT = 0; } else { this.from = null; this.to = shot; this.camT = 1; this.insetNow = this.inset; this.place(shot); }
@@ -126,10 +130,15 @@ export class Stage {
   look(s: Shot) { this.to = s; this.from = null; this.camT = 1; this.insetNow = this.inset; this.place(s); this.dirty = true; this.wake(); }
   glide(s: Shot) { if (still() || !this.to) return this.look(s); this.from = this.current(); this.to = s; this.camT = 0; this.wake(); }
 
-  wake() { if (!this.frame && !document.hidden) this.frame = requestAnimationFrame(this.tick); }
+  wake() { if (!this.frame && !this.broken && !document.hidden) this.frame = requestAnimationFrame(this.tick); }
 
+  private broken = false;
   private tick = (now: number) => {
     this.frame = 0;
+    try { this.draw(now); } catch (e) { this.broken = true; this.onError?.(e); }
+  };
+
+  private draw(now: number) {
     const dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0.016;
     this.last = now;
     let busy = this.dirty;
@@ -154,7 +163,7 @@ export class Stage {
     this.world.render();
     this.pace(dt, busy);
     if (busy) this.wake(); else this.last = 0;
-  };
+  }
 
   /** Draw fewer pixels when the machine can't keep up. */
   private pace(dt: number, busy: boolean) {

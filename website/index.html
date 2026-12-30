@@ -10,7 +10,15 @@
     <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('docker-yard') || '{}').theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); } catch { document.documentElement.dataset.theme = 'day'; }</script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p id="boot" style="margin:18vh auto;max-width:34rem;padding:0 1.25rem">Loading the lessons…</p></div>
+    <noscript><p style="margin:2rem auto;max-width:34rem;padding:0 1.25rem">These lessons are drawn by JavaScript. Turn it on for this page to see them.</p></noscript>
+    <script>
+      // Says so if the course never starts, in place of an empty page.
+      addEventListener('error', function (e) {
+        var p = document.getElementById('boot');
+        if (p) p.textContent = 'The lessons did not start. Reload the page, or open it in an up-to-date browser. What went wrong: ' + (e.message || 'a file of this page did not load');
+      }, true);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
