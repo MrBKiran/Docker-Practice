@@ -6,4 +6,4 @@ An image is the template, and a container is a running copy with its own changes
 
 **Done when** `page-2` shows your line and the other two still show the original.
 
-Docs: [What is an image?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
+Docs: [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/)

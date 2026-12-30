@@ -14,4 +14,4 @@ Rearrange the networks while the containers keep running:
 
 **Done when** the table is true.
 
-Docs: [Networking overview](https://docs.docker.com/engine/network/), [docker network create, internal](https://docs.docker.com/reference/cli/docker/network/create/#network-internal-mode---internal)
+Docs: [Networking overview](https://docs.docker.com/engine/network/), [docker network create, internal](https://docs.docker.com/reference/cli/docker/network/create/#internal)

@@ -8,4 +8,4 @@ Tests often replace the database with a fake, and then miss real mistakes. Testc
 
 **Done when** the tests pass, and they would still notice the bug.
 
-Docs: [Testcontainers](https://docs.docker.com/testcontainers/), [Getting started with Testcontainers for Python](https://docs.docker.com/guides/testcontainers-python-getting-started/)
+Docs: [Testcontainers](https://docs.docker.com/testcontainers/)

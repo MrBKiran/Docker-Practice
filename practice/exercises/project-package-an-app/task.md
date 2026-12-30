@@ -16,4 +16,4 @@ Run it in the background as `shop-front`, on port 8080.
 
 **Done when** `lab check` agrees. There's more than one good answer, and no step-by-step this time.
 
-Docs: [Building best practices](https://docs.docker.com/build/building/best-practices/), [Node.js guide](https://docs.docker.com/guides/nodejs/)
+Docs: [Building best practices](https://docs.docker.com/build/building/best-practices/), [Shrink your image, with a Node.js example](https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/)

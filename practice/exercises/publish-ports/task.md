@@ -6,4 +6,4 @@ A web server in a container has its own network, so nobody outside can reach it 
 
 **Done when** both answer at the same time.
 
-Docs: [Publishing ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)
+Docs: [Publishing ports](https://docs.docker.com/engine/network/port-publishing/)

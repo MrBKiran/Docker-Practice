@@ -11,4 +11,4 @@ Then start a container called `configured` in the background, and let Docker cho
 
 **Done when** the page answers on the port that Docker chose.
 
-Docs: [EXPOSE](https://docs.docker.com/reference/dockerfile/#expose), [LABEL](https://docs.docker.com/reference/dockerfile/#label), [Published ports](https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/)
+Docs: [EXPOSE](https://docs.docker.com/reference/dockerfile/#expose), [LABEL](https://docs.docker.com/reference/dockerfile/#label), [Publishing ports](https://docs.docker.com/engine/network/port-publishing/)

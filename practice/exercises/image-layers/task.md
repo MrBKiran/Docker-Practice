@@ -7,4 +7,4 @@ Every instruction that changes files adds a layer, and a layer never gets smalle
 
 **Done when** `slim:1.0` is more than 40 MB smaller than `fat:1.0`.
 
-Docs: [Understanding image layers](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
+Docs: [Image layers and the build cache](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/)

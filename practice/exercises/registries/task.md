@@ -7,4 +7,4 @@ A registry stores images so that other machines can pull them. Run one of your o
 
 **Done when** the registry lists `team/web` with the tag `1.0`, and the image is back on your machine.
 
-Docs: [What is a registry?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/), [docker image push](https://docs.docker.com/reference/cli/docker/image/push/)
+Docs: [Share your image](https://docs.docker.com/learn/content/share-your-image-on-docker-hub/), [docker image push](https://docs.docker.com/reference/cli/docker/image/push/)

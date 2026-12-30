@@ -6,4 +6,4 @@ What a container writes goes into its own thin layer, and that layer disappears 
 
 **Done when** `rescued.txt` holds the notes and the container is gone.
 
-Docs: [Persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/), [docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)
+Docs: [Keep data with volumes and bind mounts](https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/), [docker container cp](https://docs.docker.com/reference/cli/docker/container/cp/)

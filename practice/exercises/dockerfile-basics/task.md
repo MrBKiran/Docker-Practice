@@ -8,4 +8,4 @@ Build it as `hello-page:1.0`. Then run it in the background as `hello-page`, wit
 
 **Done when** `curl localhost:8080` answers.
 
-Docs: [Writing a Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/), [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
+Docs: [Write your first Dockerfile](https://docs.docker.com/learn/content/write-your-first-dockerfile/), [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
