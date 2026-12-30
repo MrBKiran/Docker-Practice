@@ -18,7 +18,19 @@ When you start the next exercise, `lab` offers to clear away the containers of t
 
 ## The groups
 
-@@GROUPS@@
+| group | level | exercises |
+|---|---|---|
+| What Docker is | beginner | 5 |
+| Running containers | beginner | 8 |
+| Building images | beginner | 14 |
+| Storage | intermediate | 5 |
+| Networking | intermediate | 5 |
+| Docker Compose | intermediate | 12 |
+| Advanced builds | professional | 13 |
+| Under the hood | professional | 5 |
+| Security | professional | 6 |
+| Running in production | professional | 7 |
+| Swarm: many machines | professional | 9 |
 
 The projects have no steps, only a goal. They bring together what came before.
 
@@ -42,7 +54,7 @@ Some lessons on the website are about things that this engine doesn't have:
 
 ## What has been tested
 
-@@TESTED@@
+The final test run inside the practice container is still under way.
 
 To run the tests yourself: `practice/test/run.sh`, or with names after it for only some. It works in a folder of its own and doesn't touch your progress.
 
