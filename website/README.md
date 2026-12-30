@@ -4,7 +4,12 @@
 
 ## Open it
 
-You need one of these two. Open a terminal in this folder first (`cd website`).
+**Online:** [open Docker Yard][docker-yard]. For now it opens only for the owner of this repository, signed in to claude.ai.
+
+<!-- The address of the hosted website. Change it here and in the README at the top of the repository. -->
+[docker-yard]: https://claude.ai/artifact/PZrWz2DSwWRpuYDaP54out
+
+**On your own computer:** you need one of these two. Open a terminal in this folder first (`cd website`).
 
 **With Docker Desktop**
 
