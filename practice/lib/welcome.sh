@@ -4,7 +4,7 @@ cat <<'T'
 
 Welcome. This is a Docker engine of your own, just for practice.
 
-  lab start      your next exercise
+  lab start      carry on, or start the next exercise
   lab list       all of them
   lab play       ready-made apps to experiment with
   lab help       everything else

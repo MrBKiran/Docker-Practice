@@ -26,6 +26,10 @@ known()     { [ -n "$(field "$1" 3)" ]; }
 is_done()   { [ -f "$PROGRESS" ] && grep -q "^$1 " "$PROGRESS"; }
 next_id()   { local i; for i in $(ids); do is_done "$i" || { echo "$i"; return; }; done; }
 current()   { [ -f "$CURRENT" ] && cat "$CURRENT"; }
+# The one you're on, as long as it isn't finished. Otherwise the next one.
+resume_id() { local c; c=$(current); if [ -n "$c" ] && known "$c" && ! is_done "$c" && [ -d "$WORK_ROOT/$c" ]; then echo "$c"; else next_id; fi; }
+# The next one that isn't done, counted from the one you're on.
+skip_id()   { local c i; c=$(current); for i in $(ids | awk -v c="$c" 'on; $0==c {on=1}'); do is_done "$i" || { echo "$i"; return; }; done; next_id; }
 
 need_docker() {
   docker info >/dev/null 2>&1 && return
@@ -79,7 +83,7 @@ show_task() {
 }
 
 cmd_start() {
-  local id prev; id=$(pick "${1:-$(next_id)}") || exit 1
+  local id prev; id=$(pick "${1:-$(resume_id)}") || exit 1
   need_docker
   prev=$(current)
   if [ -n "$prev" ] && [ "$prev" != "$id" ] && known "$prev" && leftovers "$prev"; then
@@ -88,8 +92,9 @@ cmd_start() {
   fi
   if [ -d "$WORK_ROOT/$id" ]; then
     echo "$id" >"$CURRENT"
-    say "You've started this one before, so you're back where you left off. ${B}lab reset${N} gives you a fresh copy."
-    show_task "$id"; return
+    show_task "$id"
+    printf '\nYou started this one before, and your files are as you left them.\nIf its containers have stopped since, %sdocker start <name>%s or %sdocker compose up -d%s brings them back, and %slab reset%s starts over.\n' "$B" "$N" "$B" "$N" "$B" "$N"
+    open_task "$id"; return
   fi
   prepare "$id" || exit 1
   show_task "$id"
@@ -246,7 +251,8 @@ cmd_help() {
 ${B}lab${N}: practise Docker, one exercise at a time
 
   ${B}lab list${N}                 all exercises, and which you've done
-  ${B}lab start${N} [name]         start one, or the next one if you give no name
+  ${B}lab start${N} [name]         start one. Without a name: carry on, or the next one
+  ${B}lab next${N}                 skip to the next one that isn't done
   ${B}lab task${N}                 read the task again
   ${B}lab hint${N}                 one hint at a time
   ${B}lab check${N}                see if your result works
@@ -267,7 +273,8 @@ mkdir -p "$WORK_ROOT"
 cmd=${1:-help}; [ $# -gt 0 ] && shift
 case $cmd in
   list | ls) cmd_list ;;
-  start | next) cmd_start "$@" ;;
+  start) cmd_start "$@" ;;
+  next) cmd_start "${1:-$(skip_id)}" ;;
   task) cmd_task "$@" ;;
   hint) cmd_hint "$@" ;;
   check) cmd_check "$@" ;;

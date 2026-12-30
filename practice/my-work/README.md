@@ -5,7 +5,7 @@
 To keep your work and your progress when a codespace is deleted:
 
 ```
-git add practice/my-work
+git add :/practice/my-work
 git commit -m "My Docker practice"
 git push
 ```
