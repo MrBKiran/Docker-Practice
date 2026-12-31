@@ -26,7 +26,7 @@ export function Lab({ id, stage, onMenu }: { id: string; stage: Stage | null; on
   const p = useProgress(); const wide = useWide();
   const [run, setRun] = useState<Run | null>(null); const [lab, setLab] = useState<LabDef<DockerSim> | null>(null); const [trouble, setTrouble] = useState('');
   const [round, setRound] = useState(0); const [at, setAt] = useState(0); const [open, setOpen] = useState(0);
-  const [tab, setTab] = useState<'task' | 'term' | 'files' | 'web'>('task'); const [side, setSide] = useState<'files' | 'web'>('files');
+  const [tab, setTab] = useState<'task' | 'term' | 'files' | 'web'>('task'); const [side, setSide] = useState<'' | 'files' | 'web'>('files');
   const [busy, setBusy] = useState(false); const [prompt, setPrompt] = useState('$ '); const [help, setHelp] = useState<'' | 'hint' | 'answer'>(''); const [still, setStill] = useState('');
   const [file, setFile] = useState(''); const [tick, setTick] = useState(0); const [url, setUrl] = useState('localhost:8080'); const [page, setPage] = useState<Page>(null); const [loading, setLoading] = useState(false); const [focus, setFocus] = useState(0);
   const [screen] = useState(() => new Screen()); const atRef = useRef(0); const queue = useRef<string[]>([]); const working = useRef(false); const checking = useRef(false); const scroll = useRef<HTMLDivElement>(null);
@@ -41,7 +41,7 @@ export function Lab({ id, stage, onMenu }: { id: string; stage: Stage | null; on
       r.clock.live(); r.shell.onOut = (s, k) => screen.print(s, k); r.shell.onClear = () => screen.clear();
       r.shell.onEdit = (path) => { setFile(path); setSide('files'); setTab('files'); };
       screen.print(from ? 'Welcome back. Everything you did before is still set up.\n' : 'A practice terminal. Type help to see what it can do.\n', 'out');
-      atRef.current = from; setAt(from); setOpen(from); setLab(lab); setPrompt(r.shell.top.prompt); setRun(r); document.title = `Lab: ${lab.title} | Docker Yard`;
+      atRef.current = from; setAt(from); setOpen(from); setLab(lab); setSide(lab.files || lab.tasks.some((t) => /Files tab/.test(t.do + t.hint)) ? 'files' : ''); setPrompt(r.shell.top.prompt); setRun(r); document.title = `Lab: ${lab.title} | Docker Yard`;
     }).catch((e) => { console.error(e); if (alive) setTrouble('This lab did not load. Check the connection and reload the page.'); });
     return () => { alive = false; mine?.close(); };
     // Progress is read once, when the lab opens.
@@ -91,19 +91,20 @@ export function Lab({ id, stage, onMenu }: { id: string; stage: Stage | null; on
   const stop = () => { queue.current = []; screen.print('^C\n', 'out'); run?.shell.interrupt(); };
   const visit = async () => { if (!run) return; setLoading(true); try { setPage(await run.open(url.trim())); } finally { setLoading(false); void look(true); } };
   const tasks = lab?.tasks ?? []; const finished = !!lab && at >= tasks.length; const nextLesson = info && LESSONS[info.n];
-  const show = (t: typeof tab) => { setTab(t); if (t === 'files' || t === 'web') setSide(t); if (t === 'term') setFocus((n) => n + 1); };
+  const show = (t: typeof tab) => { setTab(t); if (t === 'files' || t === 'web') setSide(wide && side === t ? '' : t); if (t === 'term') setFocus((n) => n + 1); };
   const answer = (text: string) => { const t = tasks[at]; if (t?.stop) setTimeout(() => { if (working.current && atRef.current === at) stop(); }, t.stop * 1000); if (t?.meanwhile && run) setTimeout(() => { t.meanwhile!(run.tools); setTick((n) => n + 1); }, 6000); setTab('term'); void import('../lab/core/shell').then(({ Shell }) => go(Shell.split(text))); };
 
   return (
     <>
-      <nav className="lab-tabs" aria-label="Parts of the lab">
+      <nav className="lab-tabs" data-side={side} aria-label="Parts of the lab">
         <button type="button" className="only-narrow" aria-pressed={tab === 'task'} onClick={() => show('task')}>Tasks</button>
         <button type="button" className="t-term" aria-pressed={tab === 'term'} onClick={() => show('term')}>Terminal</button>
         <button type="button" className="t-side" aria-pressed={wide ? side === 'files' : tab === 'files'} onClick={() => show('files')}>Files</button>
         <button type="button" className="t-side" aria-pressed={wide ? side === 'web' : tab === 'web'} onClick={() => show('web')}>Browser</button>
+        {wide && side && <button type="button" className="t-close" onClick={() => setSide('')}>Close</button>}
       </nav>
-      <section className="lab-work" data-tab={tab} aria-label="Terminal, files and browser">
-        <div className="w-term"><Terminal screen={screen} shell={run?.shell ?? null} busy={busy || !run} prompt={prompt} onRun={go} onStop={stop} focusKey={focus} /></div>
+      <section className="lab-work" data-tab={tab} data-side={side} aria-label="Terminal, files and browser">
+        <div className="w-term"><Terminal screen={screen} shell={run?.shell ?? null} busy={busy} prompt={prompt} onRun={go} onStop={stop} focusKey={focus} /></div>
         <div className="w-side">
           {run && side === 'files' && <Editor fs={run.fs} home={run.tools.home} open={file} onOpen={setFile} tick={tick} onSave={() => { run.sim.onChange(); setTick((n) => n + 1); }} />}
           {run && side === 'web' && <MiniBrowser url={url} page={page} loading={loading} onUrl={setUrl} onGo={visit} />}
@@ -114,6 +115,7 @@ export function Lab({ id, stage, onMenu }: { id: string; stage: Stage | null; on
           <div className="crumb"><button type="button" className="quiet menu" onClick={onMenu}>Lessons</button><span>{info ? `Lab for lesson ${info.n}` : 'Lab'}</span></div>
           <h1>{lab?.title ?? info?.title ?? 'Practice terminal'}</h1>
           {trouble && <p className="lead">{trouble}</p>}
+          {!lab && !trouble && <p className="lead" role="status">Getting the lab ready…</p>}
           {lab && (
             <>
               <p className="lead">{lab.intro}</p>

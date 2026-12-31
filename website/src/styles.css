@@ -126,8 +126,8 @@ a.done::after { content: ''; display: inline-block; width: 0.32em; height: 0.62e
 .steps [aria-current] .num { background: var(--yellow); color: #12303f; }
 .step-body { padding: 0.1rem 0 0.75rem 2.35rem; }
 .step-body > p { text-wrap: pretty; }
-.term { display: inline; color: inherit; text-align: inherit; text-decoration: underline dotted 0.1em; text-decoration-color: var(--link); text-underline-offset: 0.22em; }
-.term:hover, .term[aria-expanded='true'] { color: var(--link); text-decoration-style: solid; }
+.gloss { display: inline; color: inherit; text-align: inherit; text-decoration: underline dotted 0.1em; text-decoration-color: var(--link); text-underline-offset: 0.22em; }
+.gloss:hover, .gloss[aria-expanded='true'] { color: var(--link); text-decoration-style: solid; }
 .meaning { margin-top: 0.7rem; padding: 0.6rem 0.8rem 0.65rem; background: var(--raise); border: 1px solid var(--line); border-radius: 4px; font-size: 0.9375rem; line-height: 1.45; }
 .meaning b { display: block; font-weight: 680; }
 .to-lab { margin-top: 0.6rem; }
@@ -171,6 +171,8 @@ div.practise { display: grid; gap: 0.6rem; justify-items: start; padding-top: 1r
 .term { position: absolute; inset: 0; color: var(--code-ink); font: 480 0.875rem/1.55 var(--mono); }
 .term-scroll { position: absolute; inset: 0; overflow-y: auto; padding: 0.7rem 0.9rem 0.9rem; scrollbar-width: thin; }
 .term pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term pre.table { white-space: pre; overflow-x: auto; scrollbar-width: thin; }
+.ruler { position: absolute; visibility: hidden; white-space: pre; }
 .term .in { color: #fff; font-weight: 580; }
 .term b { color: var(--yellow); font-weight: 580; white-space: pre; }
 .term .err { color: #ffb3a6; }
@@ -221,7 +223,7 @@ div.practise { display: grid; gap: 0.6rem; justify-items: start; padding-top: 1r
 .hero p { margin: 1rem 0 1.5rem; font-size: 1.125rem; line-height: 1.5; max-width: 33rem; }
 .start { display: inline-block; padding: 0.85rem 1.35rem; border-radius: 4px; background: var(--blue); color: var(--blue-ink); font-weight: 680; text-decoration: none; }
 .start:hover { filter: brightness(1.08); }
-.second { display: inline-block; margin-left: 1.2rem; padding: 0.85rem 0; font-weight: 640; }
+.hero-text .ways { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 0; font-size: 1rem; font-weight: 640; }
 .tip { position: absolute; left: 0; top: 0; background: var(--raise); color: var(--ink); padding: 0.4rem 0.65rem 0.45rem; border-radius: 3px; line-height: 1.3; box-shadow: 0 2px 8px rgb(9 32 44 / 0.25); white-space: nowrap; }
 .tip b { display: block; font-weight: 680; }
 .tip span { font-size: 0.875rem; color: var(--soft); }
@@ -249,6 +251,10 @@ div.practise { display: grid; gap: 0.6rem; justify-items: start; padding-top: 1r
 .app.lab .side.open { transform: none; visibility: visible; }
 .app.lab .side-close, .app.lab .menu { display: inline; }
 @media (min-width: 1241px) {
+  .lab-work[data-side=''] { grid-template-columns: minmax(0, 1fr); }
+  .lab-work[data-side=''] .w-side { display: none; }
+  .lab-tabs[data-side=''] .t-term { flex: 1; }
+  .lab-tabs .t-close { margin-left: auto; font-weight: 500; }
   .lab-tabs .t-term { flex: 0 0 58.333%; text-align: left; pointer-events: none; border-top-color: transparent !important; color: var(--code-soft) !important; }
 }
 

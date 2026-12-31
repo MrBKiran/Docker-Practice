@@ -50,6 +50,8 @@ export interface ShellOptions {
 const KEY = new Set(['for', 'do', 'done', 'while', 'until', 'if', 'then', 'elif', 'else', 'fi', '(', ')', '{', '}']);
 
 export class Shell {
+  /** how many characters fit on a line of the terminal, for displays that fill it */
+  static cols = 82;
   cwd: string; env: Record<string, string>; fs: Files; clock: Clock; commands: Record<string, Command>;
   history: string[] = []; ran: Ran[] = []; code = 0;
   /** a shell opened inside this one, such as `docker exec -it web sh` */

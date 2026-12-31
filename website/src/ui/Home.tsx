@@ -11,6 +11,8 @@ import { byId, forget, LESSONS, nextUp, useProgress } from './store';
 const LAB_COUNT = LESSONS.filter((l) => hasLab(l.id)).length;
 const WORDS = [...TERMS].sort((a, b) => a.word.toLowerCase().replace('.', '').localeCompare(b.word.toLowerCase().replace('.', '')));
 
+/** The first part, for people who opened a later lesson before this part was there. */
+const FIRST = LESSONS.filter((l) => l.module === LESSONS[0].module);
 const HERO = { az: 24, el: 33 };
 
 export function Home({ stage }: { stage: Stage | null }) {
@@ -85,7 +87,7 @@ export function Home({ stage }: { stage: Stage | null }) {
           <h1>Learn Docker by watching it work</h1>
           <p>{LESSONS.length} short lessons in 3D, from “what is an image?” to a swarm of servers. {LAB_COUNT} of them have a lab where you type the commands yourself, right on this page.</p>
           <a className="start" href={`#/lesson/${next.id}${p.at[next.id] ? `/${p.at[next.id] + 1}` : ''}`}>{started ? `Continue with ${next.title}` : 'Start the first lesson'}</a>
-          <a className="second" href="#/lab/free">Open the practice terminal</a>
+          <p className="ways">{started && !FIRST.some((l) => p.done[l.id]) && next.module !== FIRST[0].module && <a href={`#/lesson/${FIRST[0].id}`}>Start from zero</a>}<a href="#/lab/free">Open the practice terminal</a></p>
         </div>
         {tip && <div className="tip" style={{ transform: `translate(${tip.x + 14}px, ${tip.y - 14}px)` }}><b>{tip.title}</b><span>{tip.module}</span></div>}
       </section>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { Shell } from '../lab/core/shell';
 
 type Kind = 'in' | 'out' | 'err';
@@ -28,13 +28,32 @@ export class Screen {
   clear() { this.rows = []; this.live = ''; this.tell(); }
 }
 
+const HEAD = /^[A-Z][A-Z0-9%()/ ]*? {2,}[A-Z]/;
+/** Output as it was printed. Tables stay on one line per row and scroll sideways, everything else wraps. */
+const Out = memo(function Out({ k, t, at }: { k: Kind; t: string; at?: string }) {
+  if (k !== 'out' || !/^[A-Z].* {2}/m.test(t)) return <pre className={k}>{at !== undefined && <b>{at}</b>}{t}</pre>;
+  const parts: { table: boolean; lines: string[] }[] = []; let table = false;
+  for (const l of t.replace(/\n$/, '').split('\n')) {
+    const head = HEAD.test(l); table = head || (table && / {2}/.test(l)); const last = parts.at(-1);
+    if (last && last.table === table && !head) last.lines.push(l); else parts.push({ table, lines: [l] });
+  }
+  return <>{parts.map((p, i) => <pre key={i} className={p.table ? 'out table' : 'out'}>{p.lines.join('\n')}</pre>)}</>;
+});
+
 export function Terminal({ screen, shell, busy, prompt, onRun, onStop, focusKey }: { screen: Screen; shell: Shell | null; busy: boolean; prompt: string; onRun: (commands: string[]) => void; onStop: () => void; focusKey: number }) {
   useSyncExternalStore(screen.subscribe, screen.snapshot, screen.snapshot);
   const [line, setLine] = useState(''); const [held, setHeld] = useState(''); const back = useRef(-1); const draft = useRef('');
-  const box = useRef<HTMLDivElement>(null); const input = useRef<HTMLInputElement>(null); const stick = useRef(true);
+  const box = useRef<HTMLDivElement>(null); const input = useRef<HTMLInputElement>(null); const stick = useRef(true); const ruler = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => { const b = box.current; if (b && stick.current) b.scrollTop = b.scrollHeight; });
   useEffect(() => { if (focusKey) input.current?.focus({ preventScroll: true }); }, [focusKey]);
+
+  // Progress displays fill the line, so they have to know how long it is.
+  useEffect(() => {
+    const b = box.current; const probe = ruler.current; if (!b || !probe) return;
+    const fit = () => { const one = probe.getBoundingClientRect().width / 20; if (one) Shell.cols = Math.floor((b.clientWidth - 30) / one); };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(b); ro.observe(probe); return () => ro.disconnect();
+  }, []);
 
   const enter = (text: string) => {
     const whole = held ? `${held}\n${text}` : text; stick.current = true; back.current = -1; setLine('');
@@ -77,9 +96,10 @@ export function Terminal({ screen, shell, busy, prompt, onRun, onStop, focusKey 
     <div className="term" onMouseUp={(e) => { if (!getSelection()?.toString() && !(e.target as HTMLElement).closest('button')) input.current?.focus({ preventScroll: true }); }}>
       <div className="term-scroll" ref={box} onScroll={(e) => { const b = e.currentTarget; stick.current = b.scrollHeight - b.scrollTop - b.clientHeight < 40; }}>
         <div role="log" aria-label="Terminal output">
-          {screen.rows.map((r) => <pre key={r.id} className={r.k}>{r.at !== undefined && <b>{r.at}</b>}{r.t}</pre>)}
-          {screen.live && <pre className="out" aria-hidden="true">{screen.live}</pre>}
+          {screen.rows.map((r) => <Out key={r.id} k={r.k} t={r.t} at={r.at} />)}
+          {screen.live && <div aria-hidden="true"><Out k="out" t={screen.live} /></div>}
         </div>
+        <span className="ruler" ref={ruler} aria-hidden="true">{'0'.repeat(20)}</span>
         <div className="term-line">
           <label htmlFor="term-in"><span className="sr">Type a command. Enter runs it, the up arrow brings back the last one.</span><b aria-hidden="true">{busy ? '' : held ? '> ' : prompt}</b></label>
           <input id="term-in" ref={input} value={line} readOnly={busy} onChange={(e) => { setLine(e.target.value); back.current = -1; }} onKeyDown={key} onPaste={paste} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} enterKeyHint="go" />

@@ -2,7 +2,7 @@
 // cache rules as the real builder.
 
 import { Files, join } from '../core/files';
-import { copyInto } from '../core/shell';
+import { copyInto, Shell } from '../core/shell';
 import { Box, type Engine, type Spec } from './engine';
 import type { Config, Health, History, Image } from './images';
 import { launch } from './programs';
@@ -83,7 +83,7 @@ export async function build(engine: Engine, o: BuildOptions): Promise<Result> {
   const total = () => rows.length;
   const draw = (state = '') => {
     if (o.each) { for (const [i, r] of rows.entries()) { if (r.state === 'run' || r.told) continue; r.told = true; const n = `#${i + 1}`; const say = (r.out ?? r.sub ?? '').split('\n').filter(Boolean); o.each(`${n} ${r.text}\n${say.map((x) => `${n} ${r.out ? `${(r.t * 0.9).toFixed(3)} ${x}` : `${x} done`}\n`).join('')}${n} ${r.state === 'cached' ? 'CACHED' : r.state === 'error' ? 'ERROR' : `DONE ${r.t.toFixed(1)}s`}\n\n`); } return; }
-    const el = ((engine.clock.now() - t0) / 1000).toFixed(1); const W = 82;
+    const el = ((engine.clock.now() - t0) / 1000).toFixed(1); const W = Math.min(110, Math.max(36, Shell.cols));
     const line = (l: string, t: number) => { const s = `${t.toFixed(1)}s`; const room = W - s.length; return `${l.length > room - 1 ? l.slice(0, room - 1) : l.padEnd(room - 1)} ${s}`; };
     const head = `[+] Building ${el}s (${rows.filter((r) => r.state !== 'run').length}/${total()})${state}`;
     o.show(`${state ? `${head.padEnd(W - 14)}docker:default` : head}\n${rows.map((r) => line(` => ${r.state === 'cached' ? 'CACHED ' : r.state === 'error' ? 'ERROR ' : ''}${r.text}`, r.t) + (r.sub ? r.sub.split('\n').map((x) => `\n${line(` => => ${x}`, 0)}`).join('') : '')).join('\n')}\n`);

@@ -9,7 +9,7 @@ export function Words({ text, marks }: { text: string; marks: Mark[] }) {
   const parts: React.ReactNode[] = []; let at = 0;
   marks.forEach((m, i) => {
     parts.push(text.slice(at, m.from));
-    parts.push(<button key={i} type="button" className="term" aria-expanded={open === i} onClick={(e) => { e.stopPropagation(); setOpen(open === i ? -1 : i); }}>{text.slice(m.from, m.to)}</button>);
+    parts.push(<button key={i} type="button" className="gloss" aria-expanded={open === i} onClick={(e) => { e.stopPropagation(); setOpen(open === i ? -1 : i); }}>{text.slice(m.from, m.to)}</button>);
     at = m.to;
   });
   parts.push(text.slice(at));
