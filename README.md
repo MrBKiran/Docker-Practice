@@ -2,10 +2,10 @@
 
 Learn Docker by seeing each concept, and then doing it on a real Docker engine.
 
-**[Open the 3D lessons online][docker-yard]**. For now it opens only for the owner of this repository, signed in to claude.ai.
+**Open the 3D lessons:** <https://mrbkiran.github.io/Docker-Practice/>
 
-<!-- The address of the hosted website. Change it here and in website/README.md. -->
-[docker-yard]: https://claude.ai/artifact/PZrWz2DSwWRpuYDaP54out
+<!-- Remove this line, here and in website/README.md, once the address above opens. -->
+_Not online yet: the address starts working when this repository is public and GitHub Pages is on. Until then the owner can use the [private copy](https://claude.ai/artifact/PZrWz2DSwWRpuYDaP54out)._
 
 - **`practice/`**: a ready-made place to practise, with 89 exercises from your first container to a cluster
 - **`website/`**: the 3D lessons that explain the concepts
