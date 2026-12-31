@@ -4,6 +4,8 @@ import { Shell } from '../lab/core/shell';
 type Kind = 'in' | 'out' | 'err';
 interface Row { id: number; k: Kind; t: string; at?: string; }
 
+const WRONG = /error|cannot|can't|could not|couldn't|failed|denied|invalid|no such|not found|unknown|refused|conflict|must |requires|not (a|supported|allowed|running|simulated)|usage:|unable to (?!find image)|bad |too many|timed out|killed|missing|nothing found|no port|no service|no editor|cowardly|omitting|isn.t|doesn.t|can only|exit status|line \d+:/i;
+
 /** What the terminal shows. It lives outside React, because output can arrive many times a second. */
 export class Screen {
   rows: Row[] = []; live = ''; private n = 0; private subs = new Set<() => void>(); private due = false; version = 0;
@@ -13,7 +15,8 @@ export class Screen {
 
   print(s: string, kind: 'out' | 'err' | 'live') {
     if (kind === 'live') { this.live = s; this.tell(); return; }
-    this.keep(); this.push(kind, s); this.tell();
+    // Programs also send progress and notes to the error stream. Only what went wrong gets the colour for it.
+    this.keep(); this.push(kind === 'err' && !WRONG.test(s) ? 'out' : kind, s); this.tell();
   }
   /** The last progress display stays on the screen. */
   keep() { if (this.live) { this.push('out', this.live.endsWith('\n') ? this.live : `${this.live}\n`); this.live = ''; } }

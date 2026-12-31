@@ -189,7 +189,7 @@ div.practise { display: grid; gap: 0.6rem; justify-items: start; padding-top: 1r
 .desk textarea { flex: 1; min-height: 0; resize: none; border: 0; padding: 0.7rem 0.9rem; font: 480 0.875rem/1.6 var(--mono); tab-size: 2; color: var(--ink); background: var(--paper); }
 .desk-empty { padding: 1rem 0.9rem; color: var(--soft); max-width: 46ch; }
 .web { flex: 1; min-height: 0; overflow: auto; }
-.web iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.web iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; color-scheme: light; }
 .web pre { padding: 0.8rem 0.9rem; font: 480 0.875rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .tasks > li > button:disabled { color: var(--soft); }
 .tasks [aria-current] > button { font-weight: 600; font-size: 1rem; line-height: 1.5; }
