@@ -59,7 +59,8 @@ On 30 December 2026, every exercise was run from start to finish on a real Docke
 - **88 of the 89 passed.**
 - **`swarm-ingress` is only partly proven.** The part with `mode=host` works. The routing mesh itself needs the kernel module `ip_vs`, which the test machine didn't have.
 - **The practice container** was built and started from a fresh clone. The `lab` command, one exercise, the playground and `lab wipe` were tried in it, but not all 89 exercises. After stopping and starting it, the files, progress, images, volumes and containers were all still there.
-- **Not tried yet:** a real codespace, and Docker Desktop with VS Code on Windows.
+- **A real codespace** opened without errors on 31 December 2026. The exercises haven't all been run in one.
+- **Not tried yet:** Docker Desktop with VS Code on Windows.
 
 To run the tests yourself: `practice/test/run.sh`, or with names after it for only some. It works in a folder of its own and doesn't touch your progress.
 

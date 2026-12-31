@@ -110,7 +110,7 @@ git commit -m "My Docker practice"
 git push
 ```
 
-A new codespace then starts with your files and your progress.
+A new codespace then starts with your files and your progress. This repository is public, so anyone can read what you push.
 
 ### What it costs
 
@@ -121,12 +121,11 @@ Nothing, as long as you stay within what GitHub gives every personal account for
 
 If you reach the limit and have no payment method on your account, GitHub charges nothing. You can't open the codespace again until the next month's hours arrive. If you do have a payment method there, look at the budget for Codespaces in your billing settings first. [Your billing page](https://github.com/settings/billing) shows what you've used.
 
-### What hasn't been tried yet
+### What has been tried
 
-This was built and tested on another Linux machine, not in a real codespace:
-
-- **Tested there:** the practice container builds and starts, `lab` works in it, and files, progress, images, volumes and containers were all still there after a stop and a start.
-- **Not tested:** the first start at GitHub, how long it takes, and how it looks in the browser.
+- **In a real codespace:** the first one opened without errors on 31 December 2026.
+- **On another Linux machine:** 88 of the 89 exercises passed a full test. Files, progress, images, volumes and containers were all still there after the practice container was stopped and started.
+- **Not yet:** all the exercises in a real codespace, and the setup on Windows below.
 
 The facts about GitHub come from its own documentation, checked on 30 December 2026: [how a codespace lives and ends](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle), [stopping and starting](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace), [deletion](https://docs.github.com/en/codespaces/setting-your-user-preferences/configuring-automatic-deletion-of-your-codespaces) and [costs](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
 
