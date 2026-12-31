@@ -4,6 +4,8 @@ import { MODULE_PAINT } from '../engine/yard';
 import { paint } from '../engine/theme';
 import { byId, LESSONS, setTheme, useProgress } from './store';
 import { loadAll } from '../lessons';
+import { hasLab } from '../labs/list';
+import { TERMS } from '../glossary';
 import type { LessonDef } from '../engine/script';
 
 const strip = (s: string) => s.toLowerCase();
@@ -25,6 +27,8 @@ function find(q: string, all: Record<string, LessonDef> | null): Hit[] {
       else if (step >= 0) scored.push([2, { id: l.id, title: l.title, where: `Step ${step + 1}: ${d.steps[step].title}` }]);
     }
   }
+  // A word from the glossary leads to the lesson that explains it.
+  for (const t of TERMS) if (has(t.word) && !scored.some(([n, h]) => !n && h.id === t.lesson)) scored.push([0.5, { id: t.lesson, title: t.word, where: t.means }]);
   return scored.sort((a, b) => a[0] - b[0]).slice(0, 14).map(([, h]) => h);
 }
 
@@ -56,7 +60,7 @@ export function Sidebar({ current, open, onClose }: { current: string; open: boo
       </label>
       {q.trim() ? (
         <ul className="hits">
-          {hits.map((h) => <li key={h.id}><a href={`#/lesson/${h.id}`} onClick={() => { setQ(''); onClose(); }}><b>{h.title}</b><span>{h.where}</span></a></li>)}
+          {hits.map((h) => <li key={h.id + h.title}><a href={`#/lesson/${h.id}`} onClick={() => { setQ(''); onClose(); }}><b>{h.title}</b><span>{h.where}</span></a></li>)}
           {!hits.length && <li className="none">No lesson mentions that. Try a command, such as “docker cp”, or one word.</li>}
         </ul>
       ) : (
@@ -81,6 +85,7 @@ export function Sidebar({ current, open, onClose }: { current: string; open: boo
                             <a href={`#/lesson/${l.id}`} aria-current={l.id === current ? 'page' : undefined} className={p.done[l.id] ? 'done' : undefined} onClick={onClose}>
                               {l.title}{p.done[l.id] ? <span className="sr"> (finished)</span> : null}
                             </a>
+                            {hasLab(l.id) && <a className="lab-mark" href={`#/lab/${l.id}`} onClick={onClose}>Lab<span className="sr"> for {l.title}</span></a>}
                           </li>
                         ))}
                       </ol>

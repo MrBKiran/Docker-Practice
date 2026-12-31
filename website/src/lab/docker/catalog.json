@@ -1,0 +1,1162 @@
+{
+"alpine:3.25": {
+"id": "deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
+"disk": "13.1MB",
+"content": "3.97MB",
+"created": "2026-12-16T01:13:48Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+],
+"cmd": [
+"/bin/sh"
+],
+"entry": [],
+"dir": "/",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+]
+]
+},
+"nginx:alpine": {
+"id": "25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8",
+"disk": "103MB",
+"content": "29.7MB",
+"created": "2026-12-09T21:18:33Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"NGINX_VERSION=1.31.11",
+"PKG_RELEASE=1",
+"DYNPKG_RELEASE=1",
+"NJS_VERSION=1.0.2",
+"NJS_RELEASE=1",
+"ACME_VERSION=0.4.2"
+],
+"cmd": [
+"nginx",
+"-g",
+"daemon off;"
+],
+"entry": [
+"/docker-entrypoint.sh"
+],
+"dir": "/",
+"user": "",
+"ports": [
+"80/tcp"
+],
+"volumes": [],
+"stop": "SIGQUIT",
+"labels": {
+"maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+},
+"layers": [
+"75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+"2497589433b196e119cd5ce52f55e6af38c49f7dc4523cef3497d43a989935ae",
+"e15f79770c732ebd57dc71a225bbe2f1e7f87f4c1ba5e5caede7f5b8f22c1201",
+"16c8ac43cfa8535617574113572dbfe57b53d13ca0efe29c12e5ce1bcf5b26cc",
+"9d5b4891171074a06dd75e6de746d6674cffcd79aea80b27d96f8b373f84720b",
+"0a0dae3cb6d08ac07be5ddc5b50e911a91b507b16e04de7eff12d80b1882f202",
+"f913be0497e6083e89eb025dcf3b89cb010378befd3935e0096942e297f26cb9",
+"93fcd1b9836f63dbb1ce4eb0ac2aa20d72a5ca68cbc3dc5a899cacded2ab5101"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit",
+9089024
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>",
+0
+],
+[
+"ENV NGINX_VERSION=1.31.11",
+0
+],
+[
+"ENV PKG_RELEASE=1",
+0
+],
+[
+"ENV DYNPKG_RELEASE=1",
+0
+],
+[
+"RUN /bin/sh -c set -x && addgroup -g 101 -S nginx && adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx && apkArch=\"$(cat /etc",
+11874304
+],
+[
+"COPY docker-entrypoint.sh / # buildkit",
+8192
+],
+[
+"COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit",
+12288
+],
+[
+"COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit",
+12288
+],
+[
+"COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit",
+12288
+],
+[
+"COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit",
+16384
+],
+[
+"ENTRYPOINT [\"/docker-entrypoint.sh\"]",
+0
+],
+[
+"EXPOSE map[80/tcp:{}]",
+0
+],
+[
+"STOPSIGNAL SIGQUIT",
+0
+],
+[
+"CMD [\"nginx\" \"-g\" \"daemon off;\"]",
+0
+],
+[
+"ENV NJS_VERSION=1.0.2",
+0
+],
+[
+"ENV NJS_RELEASE=1",
+0
+],
+[
+"ENV ACME_VERSION=0.4.2",
+0
+],
+[
+"RUN /bin/sh -c set -x && apkArch=\"$(cat /etc/apk/arch)\" && nginxPackages=\" nginx=${NGINX_VERSION}-r${PKG_RELEASE} nginx-module-xslt=${NGINX_VERSION}-r${DYNPKG_R",
+52330496
+]
+]
+},
+"nginx:latest": {
+"id": "d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+"disk": "244MB",
+"content": "66.9MB",
+"created": "2026-12-19T02:17:17Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"NGINX_VERSION=1.31.11",
+"NJS_VERSION=1.0.2",
+"NJS_RELEASE=1~trixie",
+"ACME_VERSION=0.4.2",
+"PKG_RELEASE=1~trixie",
+"DYNPKG_RELEASE=1~trixie"
+],
+"cmd": [
+"nginx",
+"-g",
+"daemon off;"
+],
+"entry": [
+"/docker-entrypoint.sh"
+],
+"dir": "",
+"user": "",
+"ports": [
+"80/tcp"
+],
+"volumes": [],
+"stop": "SIGQUIT",
+"labels": {
+"maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+},
+"layers": [
+"5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
+"234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3",
+"095dbd25d9666f09d5fd1841c0590306a58ccc9db3b16937e053396f26ae33d8",
+"b17bf111df3fba0f051e992191b3f7cb4e12b392eabae2ab4b8e54b2437448db",
+"b463c603901a9fd084e3d832de84d52951e7b1e4689d4d096c03cf54a0a7507b",
+"b913945e87d3261aee1e73a6cd38f0000d7b651554b9ad2285064b83ff74e653",
+"71c7f081c820e825bbdba0938bd16994f2bb032b0c31654575eb3022b12776ab"
+],
+"history": [
+[
+"# debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'",
+87953408
+],
+[
+"LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>",
+0
+],
+[
+"ENV NGINX_VERSION=1.31.11",
+0
+],
+[
+"ENV NJS_VERSION=1.0.2",
+0
+],
+[
+"ENV NJS_RELEASE=1~trixie",
+0
+],
+[
+"ENV ACME_VERSION=0.4.2",
+0
+],
+[
+"ENV PKG_RELEASE=1~trixie",
+0
+],
+[
+"ENV DYNPKG_RELEASE=1~trixie",
+0
+],
+[
+"RUN /bin/sh -c set -x && groupadd --system --gid 101 nginx && useradd --system --gid nginx --no-create-home --home /nonexistent --comment \"nginx user\" --shell /",
+88948736
+],
+[
+"COPY docker-entrypoint.sh / # buildkit",
+8192
+],
+[
+"COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit",
+12288
+],
+[
+"COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit",
+12288
+],
+[
+"COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit",
+12288
+],
+[
+"COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit",
+16384
+],
+[
+"ENTRYPOINT [\"/docker-entrypoint.sh\"]",
+0
+],
+[
+"EXPOSE map[80/tcp:{}]",
+0
+],
+[
+"STOPSIGNAL SIGQUIT",
+0
+],
+[
+"CMD [\"nginx\" \"-g\" \"daemon off;\"]",
+0
+]
+]
+},
+"redis:8-alpine": {
+"id": "7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+"disk": "183MB",
+"content": "45.9MB",
+"created": "2026-12-08T18:21:30Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"REDIS_VERSION=8.12.2"
+],
+"cmd": [
+"redis-server"
+],
+"entry": [
+"docker-entrypoint.sh"
+],
+"dir": "/data",
+"user": "",
+"ports": [
+"6379/tcp"
+],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62",
+"302a4948e9e15122756adcc6ce2d0f04e0f1d0406f8899c75bab279619b53fc7",
+"b1de528770405ad5e8b0d57d80c3acb425468ce437676b518e361274d9bb9565",
+"55284dcc69a62406a8439478671c310426b407310e69ec0c2d57a60c3c671c8a",
+"0812f7c7b083dbe73805e559cad836a6c6b16b3d8781586e5012599a0f68168e",
+"5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+"757ee75ab20abdd6f7d3c9a2d58d569ed0cc364b1351e68ed4898e46a817b870"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.23.8-x86_64.tar.gz / # buildkit",
+9084928
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"RUN /bin/sh -c set -eux; addgroup -S -g 1000 redis; adduser -S -G redis -u 999 redis # buildkit",
+40960
+],
+[
+"RUN /bin/sh -c set -eux; apk add --no-cache tzdata setpriv ; # buildkit",
+1748992
+],
+[
+"ENV REDIS_VERSION=8.12.2",
+0
+],
+[
+"ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.12.2/redis-full-8.12.2.tar.gz",
+0
+],
+[
+"ARG REDIS_DOWNLOAD_SHA=29541480b7c953f555e18f0405fa3444a4df60e0140fcbfb7064d151b528d29a",
+0
+],
+[
+"RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.12.2/redis-full-8.12.2.tar.gz REDIS_DOWNLOAD_SHA=29541480b7c953f555e18f0405fa3444a4",
+125968384
+],
+[
+"RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.12.2/redis-full-8.12.2.tar.gz REDIS_DOWNLOAD_SHA=29541480b7c953f555e18f0405fa3444a4",
+8192
+],
+[
+"WORKDIR /data",
+4096
+],
+[
+"COPY docker-entrypoint.sh /usr/local/bin/ # buildkit",
+24576
+],
+[
+"ENTRYPOINT [\"docker-entrypoint.sh\"]",
+0
+],
+[
+"EXPOSE map[6379/tcp:{}]",
+0
+],
+[
+"CMD [\"redis-server\"]",
+0
+]
+]
+},
+"postgres:18-alpine": {
+"id": "8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
+"disk": "449MB",
+"content": "124MB",
+"created": "2026-12-16T02:25:24Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"GOSU_VERSION=1.20",
+"LANG=en_US.utf8",
+"PG_MAJOR=18",
+"PG_VERSION=18.7",
+"PG_SHA256=441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd",
+"DOCKER_PG_LLVM_DEPS=llvm22-dev \t\tclang22",
+"PGDATA=/var/lib/postgresql/18/docker"
+],
+"cmd": [
+"postgres"
+],
+"entry": [
+"docker-entrypoint.sh"
+],
+"dir": "/",
+"user": "",
+"ports": [
+"5432/tcp"
+],
+"volumes": [
+"/var/lib/postgresql"
+],
+"stop": "SIGINT",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+"91991f5d22d72c7ac59f2afc62878c41773b07bea94286b8e5ece134b5855010",
+"36cf205393db3c8d1c86a3489ae156957e0d314add188db5ae584f2062ab4ceb",
+"a9d2d067e498258d8701943ebe07ba56b1110da69b5ac5c4cee55bdec9f893b6",
+"f71f92ca02e8f0983dc2b7c220f4b8c059bad1b220727e223ae9989ff6827133",
+"177f829d405c20e81de7b887e0a152b658629d91e3919a3c39047ddd22659300",
+"2a781e6ec6676cc6f06e302bf6897e948b1d4a09f25d2df624a87309a0467d70",
+"9e5f314079b30d5c52a74ff528a29975993d8f603df34499ec34192780c81705"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"RUN /bin/sh -c set -eux; addgroup -g 70 -S postgres; adduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; install --verbose --director",
+53248
+],
+[
+"ENV GOSU_VERSION=1.20",
+0
+],
+[
+"RUN /bin/sh -c set -eux; apk add --no-cache --virtual .gosu-deps ca-certificates dpkg gnupg ; dpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\";",
+2052096
+],
+[
+"ENV LANG=en_US.utf8",
+0
+],
+[
+"RUN /bin/sh -c mkdir /docker-entrypoint-initdb.d # buildkit",
+8192
+],
+[
+"ENV PG_MAJOR=18",
+0
+],
+[
+"ENV PG_VERSION=18.7",
+0
+],
+[
+"ENV PG_SHA256=441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd",
+0
+],
+[
+"ENV DOCKER_PG_LLVM_DEPS=llvm22-dev clang22",
+0
+],
+[
+"RUN /bin/sh -c set -eux; wget -O postgresql.tar.bz2 \"https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2\"; echo \"$PG_SHA256 *postg",
+313958400
+],
+[
+"RUN /bin/sh -c set -eux; cp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; sed -ri \"s!^#?(listen",
+86016
+],
+[
+"ENV PGDATA=/var/lib/postgresql/18/docker",
+0
+],
+[
+"VOLUME [/var/lib/postgresql]",
+0
+],
+[
+"COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit",
+36864
+],
+[
+"RUN /bin/sh -c ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit",
+16384
+],
+[
+"ENTRYPOINT [\"docker-entrypoint.sh\"]",
+0
+],
+[
+"STOPSIGNAL SIGINT",
+0
+],
+[
+"EXPOSE map[5432/tcp:{}]",
+0
+],
+[
+"CMD [\"postgres\"]",
+0
+]
+]
+},
+"node:24-alpine": {
+"id": "deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+"disk": "244MB",
+"content": "63.2MB",
+"created": "2026-12-16T02:46:33Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"NODE_VERSION=24.24.0",
+"YARN_VERSION=1.22.22"
+],
+"cmd": [
+"node"
+],
+"entry": [
+"docker-entrypoint.sh"
+],
+"dir": "/",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+"981c693a9dd5bc18637669172fbfdd10893094bb3caf3ef4bf587a1955ffb2b8",
+"5ab4a75cdcb14bd083bbf4514ce07c639cfd3a4496996ec0b3f3271b4e6c0cbb",
+"ab1d4b61e1f9edbba2b38f820b473b61a254d83a3ca27f395fb31e2ec21470ae"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"ENV NODE_VERSION=24.24.0",
+0
+],
+[
+"RUN /bin/sh -c addgroup -g 1000 node && adduser -u 1000 -G node -s /bin/sh -D node && apk add --no-cache libatomic libstdc++ && apk add --no-cache --virtual .bu",
+166637568
+],
+[
+"ENV YARN_VERSION=1.22.22",
+0
+],
+[
+"RUN /bin/sh -c apk add --no-cache --virtual .build-deps-yarn curl gnupg tar && export GNUPGHOME=\"$(mktemp -d)\" && for key in 6A010C5166006599AA17F08146C2130DFD2",
+5484544
+],
+[
+"COPY docker-entrypoint.sh /usr/local/bin/ # buildkit",
+20480
+],
+[
+"ENTRYPOINT [\"docker-entrypoint.sh\"]",
+0
+],
+[
+"CMD [\"node\"]",
+0
+]
+]
+},
+"python:3.14-alpine": {
+"id": "9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193",
+"disk": "74.6MB",
+"content": "18.8MB",
+"created": "2026-12-16T02:54:09Z",
+"env": [
+"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"LANG=C.UTF-8",
+"PYTHON_VERSION=3.14.11",
+"PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
+],
+"cmd": [
+"python3"
+],
+"entry": [],
+"dir": "/",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+"2a36435a07cb78d91826cac6ebf1afd0656cb8ebe84d414e28a41ba113fde793",
+"9b413cd7c7ac04a4dcf27f12fb02aaccc44a7af97bcc2439fc3bb14350b01130",
+"acc120f74709420a3c57c3e151ec581abeb471d7d8b47cf530d9c839f3b7c226"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+0
+],
+[
+"ENV LANG=C.UTF-8",
+0
+],
+[
+"RUN /bin/sh -c set -eux; apk add --no-cache ca-certificates tzdata ; # buildkit",
+2805760
+],
+[
+"ENV PYTHON_VERSION=3.14.11",
+0
+],
+[
+"ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+0
+],
+[
+"RUN /bin/sh -c set -eux; apk add --no-cache --virtual .build-deps bluez-dev bzip2-dev dpkg-dev dpkg findutils g++ gcc gdbm-dev gnupg libc-dev libffi-dev libnsl-",
+43814912
+],
+[
+"RUN /bin/sh -c set -eux; for src in idle3 pip3 pydoc3 python3 python3-config; do dst=\"$(echo \"$src\" | tr -d 3)\"; [ -s \"/usr/local/bin/$src\" ]; [ ! -e \"/usr/loca",
+16384
+],
+[
+"CMD [\"python3\"]",
+0
+]
+]
+},
+"python:3.14-slim": {
+"id": "6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0",
+"disk": "182MB",
+"content": "46MB",
+"created": "2026-12-19T03:02:12Z",
+"env": [
+"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"LANG=C.UTF-8",
+"PYTHON_VERSION=3.14.11",
+"PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
+],
+"cmd": [
+"python3"
+],
+"entry": [],
+"dir": "",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
+"2843cbd8949ef67867cafd694bdd4f90f96652ffcbc2e020a6255bfee7b146d6",
+"d3cee0c683357f9f95730aaca167d03dec44b2719c99070528c63e39e062d836",
+"774fafcea2aff9e15cbe41621d52c665bcbb89e3e82608a1c2cfd3730a115db7"
+],
+"history": [
+[
+"# debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'",
+87953408
+],
+[
+"ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+0
+],
+[
+"ENV LANG=C.UTF-8",
+0
+],
+[
+"RUN /bin/sh -c set -eux; apt-get update; apt-get install -y --no-install-recommends ca-certificates netbase tzdata ; apt-get dist-clean # buildkit",
+4792320
+],
+[
+"ENV PYTHON_VERSION=3.14.11",
+0
+],
+[
+"ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+0
+],
+[
+"RUN /bin/sh -c set -eux; savedAptMark=\"$(apt-mark showmanual)\"; apt-get update; apt-get install -y --no-install-recommends dpkg-dev g++ gcc gnupg libbluetooth-d",
+42950656
+],
+[
+"RUN /bin/sh -c set -eux; for src in idle3 pip3 pydoc3 python3 python3-config; do dst=\"$(echo \"$src\" | tr -d 3)\"; [ -s \"/usr/local/bin/$src\" ]; [ ! -e \"/usr/loca",
+16384
+],
+[
+"CMD [\"python3\"]",
+0
+]
+]
+},
+"registry:3": {
+"id": "b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586",
+"disk": "74.7MB",
+"content": "18.4MB",
+"created": "2026-12-22T00:37:03Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"OTEL_TRACES_EXPORTER=none"
+],
+"cmd": [
+"/etc/distribution/config.yml"
+],
+"entry": [
+"/entrypoint.sh"
+],
+"dir": "/",
+"user": "",
+"ports": [
+"5000/tcp"
+],
+"volumes": [
+"/var/lib/registry"
+],
+"stop": "",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+"c2dfcc65f76395778e139ca4197b3118c48881f0e277c48b56e41d677a551b34",
+"b1a0e5225516a4d956cc398032ecf466336ecd6bd7dae922e10189487fd9c151",
+"6f103f6e135ecbebbebe9ce9fce6cd23d6c0ccbbdb5f5763fd2e1679ee4934aa",
+"fcfe729c54fffe6916932c0402826d4173d2f03e0f7261d803cd94a540c422e9"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"RUN /bin/sh -c apk add --no-cache ca-certificates # buildkit",
+1220608
+],
+[
+"RUN /bin/sh -c set -eux; version='3.1.5'; apkArch=\"$(apk --print-arch)\"; case \"$apkArch\" in x86_64) arch='amd64'; sha256='7f3a513972b879e16d3dda6f95699b71504c95",
+45989888
+],
+[
+"COPY ./config-example.yml /etc/distribution/config.yml # buildkit",
+16384
+],
+[
+"ENV OTEL_TRACES_EXPORTER=none",
+0
+],
+[
+"VOLUME [/var/lib/registry]",
+0
+],
+[
+"EXPOSE map[5000/tcp:{}]",
+0
+],
+[
+"COPY entrypoint.sh /entrypoint.sh # buildkit",
+8192
+],
+[
+"ENTRYPOINT [\"/entrypoint.sh\"]",
+0
+],
+[
+"CMD [\"/etc/distribution/config.yml\"]",
+0
+]
+]
+},
+"traefik/whoami:latest": {
+"id": "c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44",
+"disk": "19.2MB",
+"content": "5.17MB",
+"created": "2026-07-29T15:43:04Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+],
+"cmd": [],
+"entry": [
+"/whoami"
+],
+"dir": "/",
+"user": "",
+"ports": [
+"80/tcp"
+],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"9fd36a704097a93c5820f88fdb1a5398f79463bbd5bb8cafaaca06cc58f3ff82",
+"92355762a1746814dba9c8119fc16550696eef04818a8dae9a5a6ac79f7b5705",
+"9166523e2f592ccb6b6d701a404956bdde31789323e7cae116de7f19692481c6"
+],
+"history": [
+[
+"ARG TARGETPLATFORM=linux/amd64",
+0
+],
+[
+"COPY /usr/share/zoneinfo /usr/share/zoneinfo # buildkit",
+1552384
+],
+[
+"COPY /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ # buildkit",
+196608
+],
+[
+"COPY linux/amd64/whoami / # buildkit",
+12275712
+],
+[
+"ENTRYPOINT [\"/whoami\"]",
+0
+],
+[
+"EXPOSE [80/tcp]",
+0
+]
+]
+},
+"busybox:latest": {
+"id": "850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5",
+"disk": "6.8MB",
+"content": "2.23MB",
+"created": "2026-05-13T02:21:49Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+],
+"cmd": [
+"sh"
+],
+"entry": [],
+"dir": "",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"4dd7911f7abf83cb83ef7d469bbd84ef71234e070bd8c93421282c3f82c098c2"
+],
+"history": [
+[
+"BusyBox 1.38.0 (glibc), Debian 13",
+4575232
+]
+]
+},
+"hello-world:latest": {
+"id": "8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1",
+"disk": "25.9kB",
+"content": "9.49kB",
+"created": "2026-03-23T21:33:59Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+],
+"cmd": [
+"/hello"
+],
+"entry": [],
+"dir": "/",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"897b3f2a7c1bc2f3d02432f7892fe31c6272c521ad4d70257df624504a3238b4"
+],
+"history": [
+[
+"COPY hello / # buildkit",
+16384
+],
+[
+"CMD [\"/hello\"]",
+0
+]
+]
+},
+"golang:1.27-alpine": {
+"id": "8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa",
+"disk": "382MB",
+"content": "75.7MB",
+"created": "2026-12-16T02:34:54Z",
+"env": [
+"PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"GOLANG_VERSION=1.27.5",
+"GOTOOLCHAIN=local",
+"GOPATH=/go"
+],
+"cmd": [
+"/bin/sh"
+],
+"entry": [],
+"dir": "/go",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+"a526f9232d7100bf60cddf531e7410974c75ccf131f096cd7f47f9aae04ee0c6",
+"c62b0148386f88f9c74f756825345851d7fd5983873fdf5b46e9c7b27207496f",
+"a40e4353e330be44c85d93055142108c4331d973ed7824eb7f93be767b48668c",
+"5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"RUN /bin/sh -c apk add --no-cache ca-certificates # buildkit",
+1220608
+],
+[
+"ENV GOLANG_VERSION=1.27.5",
+0
+],
+[
+"ENV GOTOOLCHAIN=local",
+0
+],
+[
+"ENV GOPATH=/go",
+0
+],
+[
+"ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+0
+],
+[
+"COPY /target/ / # buildkit",
+296255488
+],
+[
+"RUN /bin/sh -c mkdir -p \"$GOPATH/src\" \"$GOPATH/bin\" && chmod -R 1777 \"$GOPATH\" # buildkit",
+16384
+],
+[
+"WORKDIR /go",
+4096
+]
+]
+},
+"ubuntu:24.04": {
+"id": "541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
+"disk": "119MB",
+"content": "31.7MB",
+"created": "2026-12-14T21:28:37Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+],
+"cmd": [
+"/bin/bash"
+],
+"entry": [],
+"dir": "",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"855889d32447ce372fa8c98ee62f260af318983a1580b4470812cfb1e5a75124"
+],
+"history": [
+[
+"/bin/sh -c #(nop) ARG RELEASE",
+0
+],
+[
+"/bin/sh -c #(nop) ARG LAUNCHPAD_BUILD_ARCH",
+0
+],
+[
+"/bin/sh -c #(nop) LABEL org.opencontainers.image.version=24.04",
+0
+],
+[
+"/bin/sh -c #(nop) ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in /",
+87654400
+],
+[
+"/bin/sh -c #(nop) CMD [\"/bin/bash\"]",
+0
+]
+]
+},
+"httpd:alpine": {
+"id": "5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34",
+"disk": "98.4MB",
+"content": "22.2MB",
+"created": "2026-12-16T02:15:04Z",
+"env": [
+"PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"HTTPD_PREFIX=/usr/local/apache2",
+"HTTPD_VERSION=2.4.72",
+"HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051",
+"HTTPD_PATCHES="
+],
+"cmd": [
+"httpd-foreground"
+],
+"entry": [],
+"dir": "/usr/local/apache2",
+"user": "",
+"ports": [
+"80/tcp"
+],
+"volumes": [],
+"stop": "SIGWINCH",
+"labels": {},
+"layers": [
+"192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+"b9a1af8ec7c4de179d641bb7d5630786e1867aa422855ba9bdcc8c6373023ef3",
+"5f361c3b9161129d0b09cca7b535aabb401ce157366cc89a59c5845a2925266b",
+"5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+"6b92f4827cc701cc91d95ac5d4ceb3312f5ef2478b37950c593cea52345c3295",
+"7f08c5e0fbbe55c1a8a991ebae184308c16daca84b4a03fc66720539848e8717",
+"21311b39dfe3553d516dd35f51d819da4b4a13a74207f3454e6720f1b95c84d0"
+],
+"history": [
+[
+"ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit",
+9121792
+],
+[
+"CMD [\"/bin/sh\"]",
+0
+],
+[
+"RUN /bin/sh -c set -x && adduser -u 82 -D -S -G www-data www-data # buildkit",
+40960
+],
+[
+"ENV HTTPD_PREFIX=/usr/local/apache2",
+0
+],
+[
+"ENV PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+0
+],
+[
+"RUN /bin/sh -c mkdir -p \"$HTTPD_PREFIX\" && chown www-data:www-data \"$HTTPD_PREFIX\" # buildkit",
+16384
+],
+[
+"WORKDIR /usr/local/apache2",
+4096
+],
+[
+"RUN /bin/sh -c set -eux; apk add --no-cache apr apr-util apr-util-ldap ca-certificates perl ; # buildkit",
+48758784
+],
+[
+"ENV HTTPD_VERSION=2.4.72",
+0
+],
+[
+"ENV HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051",
+0
+],
+[
+"ENV HTTPD_PATCHES=",
+0
+],
+[
+"RUN /bin/sh -c set -eux; apk add --no-cache --virtual .build-deps apr-dev apr-util-dev coreutils dpkg-dev dpkg gcc gnupg libc-dev patch curl-dev jansson-dev lib",
+18219008
+],
+[
+"STOPSIGNAL SIGWINCH",
+0
+],
+[
+"COPY httpd-foreground /usr/local/bin/ # buildkit",
+20480
+],
+[
+"EXPOSE map[80/tcp:{}]",
+0
+],
+[
+"CMD [\"httpd-foreground\"]",
+0
+]
+]
+},
+"curlimages/curl:latest": {
+"id": "7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c",
+"disk": "36MB",
+"content": "10.9MB",
+"created": "2026-12-09T09:19:54Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+"CURL_CA_BUNDLE=/cacert.pem"
+],
+"cmd": [
+"curl"
+],
+"entry": [
+"/entrypoint.sh"
+],
+"dir": "/home/curl_user",
+"user": "curl_user",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"84431c2c8c43829b2995681a1f267ed72162de1e09afec9d3edbea617c432202"
+],
+"history": [
+[
+"/bin/sh",
+25133056
+]
+]
+},
+"debian:13-slim": {
+"id": "faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+"disk": "120MB",
+"content": "31.9MB",
+"created": "2026-12-18T00:00:00Z",
+"env": [
+"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+],
+"cmd": [
+"bash"
+],
+"entry": [],
+"dir": "",
+"user": "",
+"ports": [],
+"volumes": [],
+"stop": "",
+"labels": {},
+"layers": [
+"5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92"
+],
+"history": [
+[
+"# debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'",
+87953408
+]
+]
+}
+}

@@ -1,5 +1,5 @@
-// The 3D models. Every kind of actor is built from simple solids in code, so the
-// site ships no model files.
+// The things a scene is made of. Most use a model made in Blender (models/build.py).
+// Each one can also be built from simple solids in code, for when that file is missing.
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -7,6 +7,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { ActorSpec, Props } from './script';
 import { inkOn, paint, PAINTS } from './theme';
 import { lettering, page, pageMetrics, type LineStyle } from './text';
+import { hasModel, modelPart } from './models';
 
 type MatKind = 'paint' | 'steel' | 'matte' | 'glass' | 'light' | 'print';
 interface Mat { m: THREE.MeshPhysicalMaterial | THREE.MeshStandardMaterial | THREE.MeshBasicMaterial; base: THREE.Color; opacity: number; kind: MatKind; follow: boolean; lift: number; }
@@ -94,7 +95,34 @@ export abstract class Actor {
     return m;
   }
 
-  protected mesh(g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, parent: THREE.Object3D = this.body) {
+  private worn = new Map<THREE.Material, boolean>();
+  /** Blender models carry their own shading in the corners; a material is either for those or for plain shapes. */
+  private fitting(g: THREE.BufferGeometry, m: THREE.Material): THREE.Material {
+    const shaded = !!g.getAttribute('color');
+    const seen = this.worn.get(m);
+    if (seen === undefined) { m.vertexColors = shaded; this.worn.set(m, shaded); return m; }
+    if (seen === shaded) return m;
+    const known = this.mats.find((x) => x.m === m);
+    if (!known) return m;
+    const twin = m.clone() as Mat['m'];
+    twin.vertexColors = shaded;
+    this.mats.push({ ...known, m: twin });
+    this.worn.set(twin, shaded);
+    return twin;
+  }
+
+  /** Adds a Blender model, one mesh for each material. False when the models are not there. */
+  protected model(name: string, mats: Record<string, THREE.Material>, to?: [number, number, number], from?: [number, number, number], o: { edge?: number; at?: [number, number, number]; parent?: THREE.Object3D } = {}): boolean {
+    if (!Object.keys(mats).some((k) => hasModel(`${name}.${k}`))) return false;
+    for (const [k, m] of Object.entries(mats)) {
+      const g = modelPart(`${name}.${k}`, to, from, o.edge);
+      if (g) this.mesh(g, m, ...(o.at ?? [0, 0, 0]), o.parent);
+    }
+    return true;
+  }
+
+  protected mesh(g: THREE.BufferGeometry, given: THREE.Material, x = 0, y = 0, z = 0, parent: THREE.Object3D = this.body) {
+    const m = this.fitting(g, given);
     const mesh = new THREE.Mesh(g, m);
     mesh.position.set(x, y, z);
     const solid = !(m as THREE.Material).transparent;
@@ -187,7 +215,9 @@ class Container extends Actor {
     const deep = this.mat('paint', p, { follow: true, lift: 0.72 });
     const dark = this.mat('steel', 'ink');
     const r = 0.11;
+    const low = H * 0.36;
     const key = `ct${W},${H},${D}`;
+    if (!this.model('container', { paint: col, deep, dark, wood: this.mat('matte', '#b59a6d') }, [W, H, D], [3.2, 1.75, 1.9])) {
     // frame: posts and rails
     this.mesh(cached(key + 'f', () => merge([
       ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => place(box(r, H, r), sx * (W / 2 - r / 2), H / 2, sz * (D / 2 - r / 2)))),
@@ -197,7 +227,6 @@ class Container extends Actor {
       ...[-1, 1].map((sx) => place(box(r, r, D), sx * (W / 2 - r / 2), r / 2, 0)),
     ])), col);
     // walls: back, sides, and a low front so the inside can be seen
-    const low = H * 0.36;
     this.mesh(cached(key + 'w', () => merge([
       place(corrugated(W - 2 * r, H - 2 * r), 0, r, -D / 2 + r * 0.6),
       place(corrugated(D - 2 * r, H - 2 * r), -W / 2 + r * 0.4, r, 0, 0, -Math.PI / 2, 0),
@@ -208,6 +237,7 @@ class Container extends Actor {
     // corner castings
     this.mesh(cached(key + 'c', () => merge([-1, 1].flatMap((sx) => [-1, 1].flatMap((sz) => [0.08, H - 0.08].map((y) =>
       place(rbox(0.18, 0.18, 0.18, 0.03), sx * (W / 2 - 0.08), y, sz * (D / 2 - 0.08))))))), dark);
+    }
     this.lamp = this.mat('light', 'steel') as THREE.MeshStandardMaterial;
     this.mesh(cached('lamp', () => new THREE.SphereGeometry(0.09, 16, 12)), this.lamp, W / 2 - 0.08, H + 0.06, D / 2 - 0.08);
     this.name = this.print(this.lines(spec.init), W - 0.4, low, inkOn(paint(p)), 0, r + low / 2, D / 2 - 0.012);
@@ -232,7 +262,8 @@ class Layer extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const { w = 2.7, h = 0.3, d = 1.4, paint: p = 'blue' } = spec.opts;
-    this.mesh(rbox(w, h, d, 0.05), this.mat('paint', p, { follow: true }), 0, h / 2, 0);
+    const coat = this.mat('paint', p, { follow: true });
+    if (h < 0.16 || !this.model('layer', { paint: coat }, [w, h, d], [2.7, 0.3, 1.4], { edge: 0.29 })) this.mesh(rbox(w, h, d, 0.05), coat, 0, h / 2, 0);
     this.label = this.print([{ text: spec.init.text, size: h * 0.62 }], w - 0.1, h, inkOn(paint(p)), 0, h / 2, d / 2 + 0.004, { align: (spec.opts.align as 'left') ?? 'center' });
     this.size(w, h, d);
   }
@@ -250,19 +281,23 @@ class Process extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const { w = 1.15, h = 0.62, d = 0.7, paint: p = 'ink' } = spec.opts;
-    this.mesh(rbox(w, h, d, 0.08), this.mat('paint', p, { follow: true }), 0, h / 2, 0);
-    this.mesh(rbox(w * 0.9, 0.06, d * 0.86, 0.03), this.mat('steel', 'steel'), 0, h + 0.02, 0);
+    const coat = this.mat('paint', p, { follow: true }); const lid = this.mat('steel', 'steel');
+    const made = this.model('process', { paint: coat, steel: lid, dark: this.mat('steel', '#2c4657') }, [w, h, d], [1.15, 0.62, 0.7], { edge: 0.15 });
+    if (!made) {
+      this.mesh(rbox(w, h, d, 0.08), coat, 0, h / 2, 0);
+      this.mesh(rbox(w * 0.9, 0.06, d * 0.86, 0.03), lid, 0, h + 0.02, 0);
+    }
     const wheel = new THREE.Group();
-    wheel.position.set(0, h + 0.09, 0);
+    wheel.position.set(0, h + (made ? 0.13 : 0.09), 0);
     this.body.add(wheel);
     this.lamp = this.mat('light', 'yellow') as THREE.MeshStandardMaterial;
-    this.mesh(cached('wheel', () => merge([
+    if (!this.model('gear', { light: this.lamp }, undefined, undefined, { parent: wheel })) this.mesh(cached('wheel', () => merge([
       place(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 20), 0, 0, 0),
       ...[0, 1, 2, 3, 4, 5].map((i) => place(rbox(0.09, 0.07, 0.27, 0.02), Math.sin((i * Math.PI) / 3) * 0.17, 0, Math.cos((i * Math.PI) / 3) * 0.17, 0, (i * Math.PI) / 3, 0)),
     ])), this.lamp, 0, 0, 0, wheel);
     this.spins.push(wheel);
     this.label = this.print(this.lines(spec.init), w - 0.08, h, inkOn(paint(p)), 0, h / 2, d / 2 + 0.004);
-    this.size(w, h + 0.15, d);
+    this.size(w, h + (made ? 0.2 : 0.15), d);
   }
   private lines(p: Props): LineStyle[] {
     return p.sub ? [{ text: p.text, size: 0.26 }, { text: p.sub, size: 0.16, weight: 500, alpha: 0.85 }] : [{ text: p.text, size: 0.28 }];
@@ -292,6 +327,7 @@ class Host extends Actor {
       place(box(t, 0.012, d - 2 * i), w / 2 - i, 0.006, 0), place(box(t, 0.012, d - 2 * i), -w / 2 + i, 0.006, 0),
     ])), line);
     m.castShadow = false;
+    if (w > 3 && d > 2) for (const [x, z] of [[-1, -1], [1, -1]] as const) this.model('bollard', { dark: this.mat('steel', 'ink') }, undefined, undefined, { at: [x * (w / 2 - 0.36), 0, z * (d / 2 - 0.36)] });
     this.label = this.print([{ text: spec.init.text, size: h * 0.68, weight: 720 }], w - 0.4, h, inkOn(c), 0, -h / 2, d / 2 + 0.004, { align: 'left' });
     this.size(w, h, d);
     this.centre.y = -h / 2;
@@ -336,13 +372,16 @@ class Daemon extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const p = (spec.opts.paint as string) ?? 'yellow';
-    this.mesh(rbox(1.9, 0.7, 1.3, 0.07), this.mat('paint', p, { follow: true }), 0, 0.35, 0);
-    this.mesh(rbox(1.66, 0.62, 1.1, 0.06), this.mat('paint', 'white'), 0, 0.98, 0);
+    const coat = this.mat('paint', p, { follow: true });
     this.win = this.mat('light', '#7fc4ea') as THREE.MeshStandardMaterial;
+    if (!this.model('daemon', { paint: coat, white: this.mat('paint', 'white'), light: this.win, dark: this.mat('paint', 'ink'), steel: this.mat('steel', 'steel') })) {
+    this.mesh(rbox(1.9, 0.7, 1.3, 0.07), coat, 0, 0.35, 0);
+    this.mesh(rbox(1.66, 0.62, 1.1, 0.06), this.mat('paint', 'white'), 0, 0.98, 0);
     this.mesh(rbox(1.68, 0.3, 1.12, 0.04), this.win, 0, 1.03, 0);
     this.mesh(cached('dmposts', () => merge([-0.55, -0.18, 0.18, 0.55].map((x) => place(box(0.05, 0.3, 1.15), x, 1.03, 0)))), this.mat('paint', 'white'));
     this.mesh(rbox(1.86, 0.12, 1.3, 0.05), this.mat('paint', 'ink'), 0, 1.35, 0);
     this.mesh(cached('mast', () => merge([place(new THREE.CylinderGeometry(0.025, 0.025, 0.55, 8), 0.6, 1.65, -0.3), place(new THREE.SphereGeometry(0.06, 12, 10), 0.6, 1.95, -0.3)])), this.mat('steel', 'ink'));
+    }
     this.print([{ text: spec.init.text, size: 0.34, weight: 740 }], 1.8, 0.7, inkOn(paint(p)), 0, 0.35, 0.655);
     this.size(1.9, 1.5, 1.3);
     this.top = 1.7;
@@ -356,14 +395,16 @@ class Terminal extends Actor {
     super(spec);
     const { w = 2.7, h = 1.7 } = spec.opts;
     const shell = this.mat('steel', '#c3ced4');
+    if (!this.model('terminal', { steel: shell, dark: this.mat('matte', 'ink'), pad: this.mat('steel', '#aab7be') }, [w, 1, 1.5], [2.7, 1, 1.5])) {
     this.mesh(rbox(w, 0.1, 1.5, 0.05), shell, 0, 0.05, 0.35);
     this.mesh(rbox(w * 0.88, 0.02, 0.78, 0.01), this.mat('matte', 'ink'), 0, 0.105, 0.26);
     this.mesh(rbox(w * 0.3, 0.015, 0.36, 0.01), this.mat('steel', '#aab7be'), 0, 0.105, 0.86);
+    }
     const lid = new THREE.Group();
     lid.position.set(0, 0.1, -0.38);
     lid.rotation.x = -0.24;
     this.body.add(lid);
-    this.mesh(rbox(w, h, 0.08, 0.05), shell, 0, h / 2, 0, lid);
+    if (!this.model('lid', { steel: shell }, [w, h, 0.08], [2.7, 1.7, 0.08], { parent: lid })) this.mesh(rbox(w, h, 0.08, 0.05), shell, 0, h / 2, 0, lid);
     this.scr = this.mat('matte', '#ffffff') as THREE.MeshStandardMaterial;
     this.mesh(cached(`scr${w},${h}`, () => new THREE.PlaneGeometry(w - 0.16, h - 0.16)), this.scr, 0, h / 2, 0.045, lid);
     this.half.set(w / 2, (h + 0.1) / 2, 0.75);
@@ -399,12 +440,14 @@ class Registry extends Actor {
     const p = (spec.opts.paint as string) ?? 'blue';
     const W = spec.opts.w ?? 3.2; const D = 1.3; const rows = (spec.opts.rows as number) ?? 2; const step = 0.95;
     const H = rows * step + 0.25;
-    this.mesh(cached(`rg${W},${rows}`, () => merge([
+    const sign = this.mat('paint', p, { follow: true });
+    const rack = rows === 2 && this.model('registry', { steel: this.mat('steel', 'slate'), paint: sign }, [W, H + 0.55, D], [3.2, 2.7, 1.3]);
+    if (!rack) this.mesh(cached(`rg${W},${rows}`, () => merge([
       ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => place(box(0.1, H + 0.55, 0.1), sx * (W / 2 - 0.05), (H + 0.55) / 2, sz * (D / 2 - 0.05)))),
       ...Array.from({ length: rows + 1 }, (_, i) => place(box(W, 0.07, D), 0, 0.08 + i * step, 0)),
     ])), this.mat('steel', 'slate'));
-    this.mesh(rbox(W + 0.06, 0.5, 0.12, 0.04), this.mat('paint', p, { follow: true }), 0, H + 0.3, D / 2 - 0.02);
-    this.print([{ text: spec.init.text, size: 0.32, weight: 740 }], W - 0.1, 0.5, inkOn(paint(p)), 0, H + 0.3, D / 2 + 0.045);
+    if (!rack) this.mesh(rbox(W + 0.06, 0.5, 0.12, 0.04), sign, 0, H + 0.3, D / 2 - 0.02);
+    this.print([{ text: spec.init.text, size: 0.32, weight: 740 }], W - 0.1, 0.5, inkOn(paint(p)), 0, H + 0.3, D / 2 + (rack ? 0.036 : 0.045));
     const cols = Math.round(W / 1.05);
     const tones = ['blue', 'sky', 'teal', 'slate', 'sky', 'blue'];
     const stock = spec.opts.stock === false ? 0 : rows * cols;
@@ -412,6 +455,7 @@ class Registry extends Actor {
       const cx = ((i % cols) - (cols - 1) / 2) * (W / cols); const cy = 0.12 + Math.floor(i / cols) * step;
       if (spec.opts.gap === i) continue;
       const m = this.mat('paint', tones[i % tones.length]);
+      if (rack && this.model('pile', { paint: m, wood: this.mat('matte', '#b59a6d') }, undefined, undefined, { at: [cx, cy, 0] })) continue;
       this.mesh(cached('pile' + (i % 3), () => merge(Array.from({ length: 2 + (i % 3) }, (_, k) => place(rbox(0.8, 0.13, 0.8, 0.03), 0, 0.07 + k * 0.15, 0)))), m, cx, cy, 0);
     }
     this.size(W, H + 0.55, D);
@@ -422,9 +466,12 @@ class Server extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const { w = 1.1, h = 1.7, d = 1.2, paint: p = 'slate' } = spec.opts;
-    this.mesh(rbox(w, h, d, 0.07), this.mat('paint', p, { follow: true }), 0, h / 2, 0);
+    const coat = this.mat('paint', p, { follow: true });
+    if (!this.model('server', { paint: coat, dark: this.mat('matte', 'ink'), light: this.mat('light', '#59d39a'), steel: this.mat('steel', 'steel') }, [w, h, d], [1.1, 1.7, 1.2], { edge: 0.12 })) {
+    this.mesh(rbox(w, h, d, 0.07), coat, 0, h / 2, 0);
     this.mesh(cached(`sv${w},${h},${d}`, () => merge([0, 1, 2, 3].map((i) => place(rbox(w * 0.72, 0.07, 0.03, 0.01), 0, h * 0.42 + i * 0.17, d / 2)))), this.mat('matte', 'ink'));
     this.mesh(cached('svl', () => merge([0, 1, 2].map((i) => place(new THREE.SphereGeometry(0.04, 10, 8), -0.18 + i * 0.18, 0, 0)))), this.mat('light', '#59d39a'), 0, h - 0.14, d / 2);
+    }
     this.print([{ text: spec.init.text, size: 0.24 }], w - 0.06, 0.34, inkOn(paint(p)), 0, 0.28, d / 2 + 0.006);
     this.size(w, h, d);
   }
@@ -439,9 +486,11 @@ class Drum extends Actor {
     super(spec);
     const R = (spec.opts.w ?? 1.7) / 2; const H = spec.opts.h ?? 1.25; const p = (spec.opts.paint as string) ?? 'green';
     this.R = R; this.H = H;
+    if (!this.model('drum', { paint: this.mat('paint', p, { follow: true }), steel: this.mat('steel', 'steel'), dark: this.mat('paint', 'ink') }, [R * 2, H, R * 2], [1.7, 1.25, 1.7], { edge: 0.3 })) {
     this.mesh(cached(`dr${R},${H}`, () => new THREE.CylinderGeometry(R, R, H, 56)), this.mat('paint', p, { follow: true }), 0, H / 2, 0);
     this.mesh(cached(`drr${R},${H}`, () => merge([0.03, H * 0.3, H * 0.7, H - 0.03].map((y) => place(new THREE.TorusGeometry(R + 0.005, 0.035, 10, 56), 0, y, 0, Math.PI / 2)))), this.mat('paint', p, { follow: true, lift: 0.78 }));
     this.mesh(cached(`drl${R}`, () => new THREE.CylinderGeometry(R - 0.08, R - 0.08, 0.05, 56)), this.mat('steel', 'steel'), 0, H + 0.005, 0);
+    }
     const arc = 1.9;
     const m = this.mat('print', '#ffffff', { map: this.lines(spec.init) });
     this.label = this.mesh(cached(`drp${R},${H}`, () => new THREE.CylinderGeometry(R + 0.012, R + 0.012, H * 0.4, 32, 1, true, -arc / 2, arc)), m, 0, H / 2, 0);
@@ -461,11 +510,13 @@ class Folder extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const { w = 1.7, h = 1.15, paint: p = 'sand' } = spec.opts;
+    if (!this.model('folder', { paint: this.mat('paint', p, { follow: true }), deep: this.mat('paint', p, { follow: true, lift: 0.82 }), white: this.mat('matte', 'white') }, [w, h, 0.5], [1.7, 1.15, 0.5], { edge: 0.1 })) {
     this.mesh(rbox(w, h, 0.08, 0.04), this.mat('paint', p, { follow: true, lift: 0.82 }), 0, h / 2 + 0.08, -0.12);
     this.mesh(rbox(w * 0.4, 0.2, 0.08, 0.04), this.mat('paint', p, { follow: true, lift: 0.82 }), -w * 0.28, h + 0.1, -0.12);
     this.mesh(rbox(w * 0.86, h * 0.86, 0.03, 0.01), this.mat('matte', 'white'), 0, h / 2 + 0.1, -0.03);
     const front = this.mesh(rbox(w, h * 0.84, 0.08, 0.04), this.mat('paint', p, { follow: true }), 0, h * 0.42, 0.12);
     front.rotation.x = 0.14;
+    }
     const t = this.print([{ text: spec.init.text, size: 0.24 }], w - 0.12, 0.5, inkOn(paint(p)), 0, h * 0.42, 0.166);
     t.rotation.x = 0.14;
     this.size(w, h + 0.2, 0.45);
@@ -544,10 +595,12 @@ class Port extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const p = (spec.opts.paint as string) ?? 'yellow'; const w = 0.95; const h = 1; const t = 0.15;
-    this.mesh(cached('port', () => merge([place(box(t, h, 0.24), -w / 2 + t / 2, h / 2, 0), place(box(t, h, 0.24), w / 2 - t / 2, h / 2, 0), place(box(w, t, 0.24), 0, h - t / 2, 0), place(box(w, 0.08, 0.24), 0, 0.04, 0)])), this.mat('paint', p, { follow: true }));
+    const coat = this.mat('paint', p, { follow: true });
+    const gate = this.model('port', { paint: coat, dark: this.mat('steel', 'ink'), steel: this.mat('steel', 'steel') });
+    if (!gate) this.mesh(cached('port', () => merge([place(box(t, h, 0.24), -w / 2 + t / 2, h / 2, 0), place(box(t, h, 0.24), w / 2 - t / 2, h / 2, 0), place(box(w, t, 0.24), 0, h - t / 2, 0), place(box(w, 0.08, 0.24), 0, 0.04, 0)])), coat);
     this.inner = this.mat('glass', '#7fc4ea', { opacity: 0.35 }) as THREE.MeshPhysicalMaterial;
     this.mesh(box(w - 2 * t, h - t, 0.04), this.inner, 0, h / 2, 0);
-    this.mesh(rbox(1.15, 0.38, 0.16, 0.05), this.mat('paint', p, { follow: true }), 0, h + 0.2, 0);
+    if (!gate) this.mesh(rbox(1.15, 0.38, 0.16, 0.05), coat, 0, h + 0.2, 0);
     this.label = this.print([{ text: spec.init.text, size: 0.28, weight: 740 }], 1.12, 0.38, inkOn(paint(p)), 0, h + 0.2, 0.085);
     this.size(1.15, h + 0.4, 0.24);
   }
@@ -563,8 +616,13 @@ class Bridge extends Actor {
     const { w = 3, h = 0.55, d = 0.9, paint: p = 'slate' } = spec.opts;
     this.mesh(rbox(w, h, d, 0.07), this.mat('paint', p, { follow: true }), 0, h / 2, 0);
     const n = Math.floor(w / 0.36);
+    if (hasModel('jack.dark') && d >= 0.6) {
+      const ink = this.mat('matte', 'ink'); const led = this.mat('light', '#59d39a');
+      for (let i = 0; i < n; i++) this.model('jack', { dark: ink, light: led }, undefined, undefined, { at: [(i - (n - 1) / 2) * 0.34, h, -d * 0.12] });
+    } else {
     this.mesh(cached(`br${w},${d}`, () => merge(Array.from({ length: n }, (_, i) => place(rbox(0.2, 0.07, 0.16, 0.02), (i - (n - 1) / 2) * 0.34, h + 0.01, -d * 0.24)))), this.mat('matte', 'ink'));
     this.mesh(cached(`brl${w},${d}`, () => merge(Array.from({ length: n }, (_, i) => place(box(0.08, 0.03, 0.05), (i - (n - 1) / 2) * 0.34, h + 0.01, d * 0.1)))), this.mat('light', '#59d39a'));
+    }
     this.print([{ text: spec.init.text, size: Math.min(0.3, h * 0.6) }], w - 0.1, h, inkOn(paint(p)), 0, h / 2, d / 2 + 0.004);
     this.size(w, h, d);
   }
@@ -719,7 +777,8 @@ class Icon extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const shape = spec.opts.shape as string; const p = (spec.opts.paint as string) ?? 'yellow';
-    if (shape === 'lock') {
+    if (shape === 'lock' && this.model('lock', { paint: this.mat('paint', p, { follow: true }), steel: this.mat('steel', 'steel'), dark: this.mat('matte', 'ink') })) this.size(0.9, 1.2, 0.36);
+    else if (shape === 'lock') {
       this.mesh(rbox(0.9, 0.72, 0.36, 0.09), this.mat('paint', p, { follow: true }), 0, 0.36, 0);
       this.mesh(cached('shackle', () => { const g = new THREE.TorusGeometry(0.27, 0.075, 12, 28, Math.PI); g.translate(0, 0, 0); return merge([place(g, 0, 0.86, 0), place(new THREE.CylinderGeometry(0.075, 0.075, 0.2, 14), -0.27, 0.77, 0), place(new THREE.CylinderGeometry(0.075, 0.075, 0.2, 14), 0.27, 0.77, 0)]); }), this.mat('steel', 'slate'));
       this.mesh(cached('hole', () => merge([place(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 20), 0, 0.42, 0.185, Math.PI / 2), place(box(0.07, 0.2, 0.03), 0, 0.28, 0.185)])), this.mat('matte', 'ink'));
@@ -764,11 +823,13 @@ class Agent extends Actor {
   constructor(spec: ActorSpec) {
     super(spec);
     const p = (spec.opts.paint as string) ?? 'orange';
+    if (!this.model('robot', { paint: this.mat('paint', p, { follow: true }), white: this.mat('paint', 'white'), dark: this.mat('paint', 'ink'), light: this.mat('light', '#8fe3ff'), steel: this.mat('steel', 'slate') })) {
     this.mesh(rbox(1.1, 0.62, 0.7, 0.14), this.mat('paint', p, { follow: true }), 0, 0.31, 0);
     this.mesh(rbox(0.9, 0.6, 0.66, 0.18), this.mat('paint', 'white'), 0, 0.98, 0);
     this.mesh(rbox(0.72, 0.32, 0.06, 0.1), this.mat('matte', 'ink'), 0, 0.98, 0.32);
     this.mesh(cached('eyes', () => merge([-0.16, 0.16].map((x) => place(new THREE.SphereGeometry(0.06, 14, 12), x, 0.98, 0.345)))), this.mat('light', '#8fe3ff'));
     this.mesh(cached('ant', () => merge([place(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 8), 0, 1.36, 0), place(new THREE.SphereGeometry(0.06, 12, 10), 0, 1.48, 0)])), this.mat('steel', 'slate'));
+    }
     this.print([{ text: spec.init.text, size: 0.23 }], 1.05, 0.5, inkOn(paint(p)), 0, 0.31, 0.356);
     this.size(1.1, 1.5, 0.7);
   }

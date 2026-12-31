@@ -5,6 +5,19 @@
     {"id": "professional", "title": "Professional"}
   ],
   "modules": [
+    {"id": "zero", "level": "beginner", "title": "Start from zero", "lessons": [
+      {"id": "what-a-program-needs", "title": "What a program needs to run", "docs": ["/learn/content/what-is-a-container/"]},
+      {"id": "what-is-an-image", "title": "What an image is", "docs": ["/learn/content/what-is-a-container/", "/learn/content/how-image-layers-and-the-build-cache-work/"]},
+      {"id": "what-is-a-container", "title": "What a container is", "docs": ["/learn/content/what-is-a-container/", "/learn/content/run-your-first-container/"]},
+      {"id": "what-is-a-dockerfile", "title": "What a Dockerfile is", "docs": ["/learn/content/write-your-first-dockerfile/", "/build/concepts/dockerfile/"]},
+      {"id": "what-is-a-registry", "title": "What a registry is", "docs": ["/learn/content/what-is-a-container/", "/learn/content/share-your-image-on-docker-hub/"]},
+      {"id": "reading-a-command", "title": "How to read a docker command", "docs": ["/reference/cli/docker/container/run/", "/learn/content/run-your-first-container/"]},
+      {"id": "the-docker-parts", "title": "The parts of Docker", "docs": ["/engine/", "/desktop/"]},
+      {"id": "ports-and-localhost", "title": "Ports and localhost", "docs": ["/learn/content/run-your-first-container/", "/engine/network/port-publishing/"]},
+      {"id": "keeping-data", "title": "Where data stays", "docs": ["/learn/content/keep-data-with-volumes-and-bind-mounts/"]},
+      {"id": "apps-with-parts", "title": "Networks and Compose", "docs": ["/learn/content/run-a-multi-container-app-with-compose/"]},
+      {"id": "the-whole-picture", "title": "The whole picture", "docs": ["/learn/content/what-is-a-container/", "/learn/content/share-your-image-on-docker-hub/"]}
+    ]},
     {"id": "basics", "level": "beginner", "title": "What Docker is", "lessons": [
       {"id": "why-containers", "title": "Why containers exist", "docs": ["/learn/content/what-is-a-container/"]},
       {"id": "containers-vs-vms", "title": "Containers and virtual machines", "docs": ["/learn/content/what-is-a-container/"]},

@@ -6,16 +6,19 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import course from '../curriculum.json';
 import { inkOn, paint, PAINTS } from './theme';
 import { lettering } from './text';
+import { hasModel, modelPart } from './models';
 
 const BOX = { w: 1.72, h: 0.76, d: 0.8 };
 const GAP = 0.07;
 const BAY = 0.75;
 export const MODULE_PAINT: Record<string, string> = {
-  basics: 'red', containers: 'orange', images: 'blue', storage: 'green', networking: 'teal', compose: 'yellow',
+  zero: 'yellow', basics: 'red', containers: 'orange', images: 'blue', storage: 'green', networking: 'teal', compose: 'sky',
   buildkit: 'blue', internals: 'slate', security: 'red', production: 'green', swarm: 'plum', platform: 'orange',
 };
 
 function boxGeometry(): THREE.BufferGeometry {
+  const made = modelPart('crate.paint');
+  if (made) return made;
   const { w, h, d } = BOX;
   const parts: THREE.BufferGeometry[] = [];
   const add = (bw: number, bh: number, bd: number, x: number, y: number, z: number) => { const g = new THREE.BoxGeometry(bw, bh, bd); g.translate(x, y, z); parts.push(g); };
@@ -68,7 +71,8 @@ export class Yard {
       });
     });
     const geo = boxGeometry();
-    this.boxes = new THREE.InstancedMesh(geo, new THREE.MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 }), this.berths.length);
+    const shaded = !!geo.getAttribute('color');
+    this.boxes = new THREE.InstancedMesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: shaded, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 }), this.berths.length);
     this.lamps = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 12, 10), new THREE.MeshStandardMaterial({ color: '#49d08d', emissive: '#2fd184', emissiveIntensity: 1.3 }), this.berths.length);
     this.boxes.castShadow = this.boxes.receiveShadow = true;
     const c = new THREE.Color(); const hsl = { h: 0, s: 0, l: 0 };
@@ -86,19 +90,57 @@ export class Yard {
     const dark = new THREE.MeshStandardMaterial({ color: PAINTS.ink, roughness: 0.5, metalness: 0.4 });
     const bar = (w: number, h: number, d: number, x: number, y: number, zz: number, m: THREE.Material = steel, p: THREE.Object3D = this.crane) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, zz); q.castShadow = true; q.receiveShadow = true; p.add(q); return q; };
     const H = 5.4; const zf = 5; const zb = -5.5;
+    const made = hasModel('crane.paint');
+    const coat = (color: string, metal = 0) => new THREE.MeshPhysicalMaterial({ color, vertexColors: true, roughness: 0.45, metalness: metal, clearcoat: 0.3 });
+    const put = (name: string, m: THREE.Material, parent: THREE.Object3D, y = 0) => { const g = modelPart(name); if (!g) return; const q = new THREE.Mesh(g, m); q.position.y = y; q.castShadow = q.receiveShadow = true; parent.add(q); };
+    if (made) {
+      const glass = new THREE.MeshStandardMaterial({ color: '#7fc4ea', emissive: '#7fc4ea', emissiveIntensity: 0.5, vertexColors: true });
+      const [yellow, ink, white] = [coat(PAINTS.yellow), coat(PAINTS.ink, 0.4), coat(PAINTS.white)];
+      put('crane.paint', yellow, this.crane); put('crane.dark', ink, this.crane); put('crane.white', white, this.crane); put('crane.light', glass, this.crane);
+      put('trolley.dark', ink, this.trolley); put('trolley.paint', yellow, this.trolley);
+      this.harbour(geo, coat, glass, ink, white);
+    } else {
     for (const zz of [zf, zb]) { for (const x of [-1.25, 1.25]) { bar(0.17, H, 0.17, x, H / 2, zz); bar(0.42, 0.22, 0.42, x, 0.11, zz, dark); } bar(2.67, 0.17, 0.17, 0, H, zz); bar(2.67, 0.13, 0.13, 0, 1.1, zz); }
     for (const x of [-0.62, 0.62]) bar(0.2, 0.3, zf - zb + 1.4, x, H + 0.2, (zf + zb) / 2);
     bar(1.5, 0.26, 0.9, 0, 0.42, 0, dark, this.trolley);
     bar(0.62, 0.5, 0.6, 1.02, -0.02, 0, new THREE.MeshPhysicalMaterial({ color: PAINTS.white, roughness: 0.4 }), this.trolley);
+    }
     this.trolley.position.y = H;
     this.crane.add(this.trolley);
     this.cables = new THREE.Mesh(mergeGeometries([-0.6, 0.6].flatMap((x) => [-0.25, 0.25].map((q) => { const g = new THREE.CylinderGeometry(0.014, 0.014, 1, 6); g.translate(x, -0.5, q); return g; })))!, dark);
     this.trolley.add(this.cables);
-    this.held = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.3 }));
+    this.held = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: shaded, roughness: 0.5, clearcoat: 0.3 }));
     this.held.castShadow = true;
-    bar(1.6, 0.1, 0.7, 0, BOX.h + 0.05, 0, dark, this.held);
+    if (made) put('spreader.paint', coat(PAINTS.yellow), this.held, BOX.h);
+    else bar(1.6, 0.1, 0.7, 0, BOX.h + 0.05, 0, dark, this.held);
     this.trolley.add(this.held);
     this.group.add(this.crane);
+  }
+
+  /** Behind the last row: the quay edge, the water and a ship being loaded. */
+  private harbour(geo: THREE.BufferGeometry, coat: (c: string, m?: number) => THREE.Material, glass: THREE.Material, ink: THREE.Material, white: THREE.Material) {
+    const edge = -7.7;
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(240, 120), new THREE.MeshPhysicalMaterial({ color: '#2f7f9c', roughness: 0.22, metalness: 0.1, clearcoat: 0.6 }));
+    water.rotation.x = -Math.PI / 2; water.position.set(0, 0.012, edge - 60); water.receiveShadow = true;
+    const quay = new THREE.Mesh(new THREE.BoxGeometry(240, 0.2, 0.55), new THREE.MeshStandardMaterial({ color: '#e7ecee', roughness: 0.9 }));
+    quay.position.set(0, 0.1, edge); quay.castShadow = quay.receiveShadow = true;
+    this.group.add(water, quay);
+    const stub = modelPart('bollard.dark');
+    if (stub) for (let i = -6; i <= 6; i++) { const b = new THREE.Mesh(stub, ink); b.position.set(i * 3, 0.2, edge); b.scale.setScalar(1.5); b.castShadow = true; this.group.add(b); }
+    const ship = new THREE.Group();
+    ship.position.set(0.5, 0, edge - 3); 
+    for (const [part, m] of [['paint', coat(PAINTS.ink)], ['deep', coat('#a9301f')], ['white', white], ['light', glass], ['dark', ink]] as const) {
+      const g = modelPart(`ship.${part}`);
+      if (g) { const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; ship.add(q); }
+    }
+    const load = [3, 3, 2, 3, 2, 1]; const paints = [PAINTS.steel, PAINTS.teal, PAINTS.white, PAINTS.slate, PAINTS.sky, PAINTS.sand];
+    const n = load.reduce((a, b) => a + b, 0) * 3;
+    const cargo = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6 }), n);
+    const m = new THREE.Matrix4(); const c = new THREE.Color(); let k = 0;
+    load.forEach((high, i) => { for (const z of [-0.95, 0, 0.95]) for (let y = 0; y < high; y++) { m.makeScale(0.9, 1, 1.05).setPosition(-4.05 + i * 1.62, 1.5 + y * 0.77, z); cargo.setMatrixAt(k, m); cargo.setColorAt(k++, c.set(paints[(i * 5 + y * 2 + Math.round(z + 1) * 3) % paints.length])); } });
+    cargo.castShadow = cargo.receiveShadow = true;
+    ship.add(cargo);
+    this.group.add(ship);
   }
 
   /** Mark finished lessons and hang the next one on the crane. */
@@ -164,5 +206,5 @@ export class Yard {
 
   berthPoint(i: number) { return i === this.next ? this.heldPosition() : this.berths[i].at.clone().add(new THREE.Vector3(0, BOX.h, BOX.d / 2)); }
 
-  dispose() { this.group.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); this.group.removeFromParent(); }
+  dispose() { this.group.traverse((o) => { if (o instanceof THREE.Mesh) { if (!o.geometry.getAttribute('color')) o.geometry.dispose(); (o.material as THREE.Material).dispose(); } }); this.group.removeFromParent(); }
 }

@@ -4,6 +4,7 @@ import type { LessonDef } from '../engine/script';
 
 type Bundle = { lessons: Record<string, LessonDef> };
 const modules: Record<string, () => Promise<Bundle>> = {
+  zero: () => import('./zero'),
   basics: () => import('./basics'),
   containers: () => import('./containers'),
   images: () => import('./images'),

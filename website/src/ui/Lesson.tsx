@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { LessonDef } from '../engine/script';
 import type { Stage } from '../engine/stage';
 import { loadLesson } from '../lessons';
 import docTitles from '../doc-titles.json';
 import exercises from '../exercises.json';
+import { marks } from '../glossary';
+import { hasLab } from '../labs/list';
 import { Code } from './Code';
 import { byId, finish, LESSONS, visit } from './store';
+import { Words } from './Words';
 
 const titles = docTitles as Record<string, string>;
 const practice = exercises as Record<string, string>;
@@ -92,6 +95,8 @@ export function Lesson({ id, step, stage, onMenu }: { id: string; step: number; 
     return () => removeEventListener('keydown', key);
   }, [at, go, stage]);
 
+  const terms = useMemo(() => (def ? marks(def, id, info.module) : []), [def, id, info.module]);
+  const lab = hasLab(id);
   const code = def?.steps[Math.min(at, last - 1)]?.code;
   return (
     <>
@@ -104,11 +109,12 @@ export function Lesson({ id, step, stage, onMenu }: { id: string; step: number; 
           {def && (
             <>
               <p className="lead">{def.summary}</p>
+              {lab && <p className="to-lab"><a href={`#/lab/${id}`}>Try this in the lab</a></p>}
               <ol className="steps">
                 {def.steps.map((s, i) => (
                   <li key={i} aria-current={i === at ? 'step' : undefined} className={i < at ? 'seen' : ''}>
                     <button type="button" onClick={() => (i === at ? stage?.replay() : go(i))}><span className="num">{i + 1}</span>{s.title}</button>
-                    {i === at && <div className="step-body"><p>{s.text}</p>{s.code && <div className="inline-code"><Code block={s.code} /></div>}</div>}
+                    {i === at && <div className="step-body"><Words text={s.text} marks={terms[i] ?? []} />{s.code && <div className="inline-code"><Code block={s.code} /></div>}</div>}
                   </li>
                 ))}
                 <li aria-current={at === last ? 'step' : undefined}>
@@ -117,7 +123,8 @@ export function Lesson({ id, step, stage, onMenu }: { id: string; step: number; 
                     <div className="step-body">
                       <Check def={def} id={id} key={id} />
                       {def.keep && <dl className="keep">{def.keep.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
-                      {practice[id] && <p className="practise">Now do it for real. In the practice terminal, run <code>{practice[id]}</code></p>}
+                      {lab && <div className="practise"><a className="start" href={`#/lab/${id}`}>Open the lab</a><p>A practice terminal on this page, with tasks that check your work. There is nothing to install.</p></div>}
+                      {practice[id] && <p className="practise">{lab ? 'For the real Docker, start your codespace and run' : 'Now do it for real. Start your codespace and run'} <code>{practice[id]}</code></p>}
                     </div>
                   )}
                 </li>

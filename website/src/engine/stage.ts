@@ -51,7 +51,7 @@ export class Stage {
     this.controls.zoomSpeed = 0.6;
     this.controls.maxPolarAngle = Math.PI * 0.49;
     this.controls.minPolarAngle = 0.15;
-    this.controls.addEventListener('start', () => { this.camT = 1; });
+    this.controls.addEventListener('start', () => { this.camT = 1; this.held = true; });
     this.controls.addEventListener('change', () => this.wake());
     this.sizes = new ResizeObserver(() => { this.resize(); });
     this.sizes.observe(host);
@@ -70,7 +70,7 @@ export class Stage {
   private resize() {
     const w = Math.max(this.host.clientWidth, 10); const h = Math.max(this.host.clientHeight, 10);
     this.renderer.setSize(w, h, false);
-    if (this.world.compiled) this.reframe(false);
+    if (this.world.compiled) { if (this.fit) this.fit = null; this.reframe(false); }
     this.dirty = true;
     this.wake();
   }
@@ -82,7 +82,8 @@ export class Stage {
     this.world.load(def);
     this.pool.forEach((e) => e.remove());
     this.pool.clear();
-    this.from = this.to = null;
+    this.from = this.to = this.fit = null;
+    this.held = false;
   }
 
   /** Show a step. With `animate` it plays from the state before it. */
@@ -98,6 +99,39 @@ export class Stage {
   }
 
   replay() { this.go(this.step, true); }
+
+  /**
+   * Shows a scene that grew out of the one on stage. The camera stays where it
+   * is unless the scene no longer fits, and then it keeps the angle the viewer
+   * chose. Returns how long the change takes, in seconds.
+   */
+  change(def: LessonDef): number {
+    this.onFrame = null;
+    this.world.load(def);
+    this.step = 0;
+    const len = this.world.compiled!.steps[0].length;
+    this.playing = !still();
+    this.t = this.playing ? 0 : len + 60;
+    const h = Math.max(this.host.clientHeight, 10);
+    const shot = this.world.shot(0, this.host.clientWidth / Math.max(h - this.inset, h * 0.4));
+    if (!this.fit || !this.to) { this.fit = shot; this.from = null; this.to = shot; this.camT = 1; this.insetNow = this.inset; this.place(shot); } else {
+      const far = (s: Shot) => s.pos.distanceTo(s.target);
+      const grown = far(shot) / far(this.fit);
+      if (grown > 1.05 || grown < 0.8 || shot.target.distanceTo(this.fit.target) > far(shot) * 0.07) {
+        const now = this.current();
+        const back = this.held ? now.pos.sub(now.target).normalize() : shot.pos.clone().sub(shot.target).normalize();
+        this.fit = shot;
+        this.glide({ target: shot.target, pos: shot.target.clone().addScaledVector(back, far(shot)) });
+      }
+    }
+    this.dirty = true;
+    this.wake();
+    return len;
+  }
+  /** the camera place that the scene on stage was fitted to, while it changes under `change` */
+  private fit: Shot | null = null;
+  /** true once the viewer has turned the scene */
+  private held = false;
 
   /** Keep this many pixels at the bottom free for a panel. */
   setInset(px: number) {
@@ -201,7 +235,7 @@ export class Stage {
     for (const [k, el] of this.pool) if (!seen.has(k)) { el.remove(); this.pool.delete(k); }
   }
 
-  clear() { this.world.clear(); this.pool.forEach((e) => e.remove()); this.pool.clear(); this.to = this.from = null; }
+  clear() { this.world.clear(); this.pool.forEach((e) => e.remove()); this.pool.clear(); this.to = this.from = this.fit = null; this.held = false; }
 
   dispose() {
     cancelAnimationFrame(this.frame);

@@ -1,6 +1,6 @@
 # Docker Yard: learn Docker in 3D
 
-96 short lessons, from the first container to a swarm of servers. In each one a 3D scene shows what a command does, step by step, with the real command or file beside it.
+107 short lessons, from “what is an image?” to a swarm of servers. In each one a 3D scene shows what a command does, step by step, with the real command or file beside it. 74 of them come with a lab, where you type the commands yourself in a practice terminal on the page.
 
 ## Open it
 
@@ -29,15 +29,29 @@ Then open the address it prints, usually <http://localhost:5173>.
 
 - **Next** and **Back**, or the arrow keys, move one step. **Replay** or `R` plays the step again.
 - Drag to turn the scene, scroll to zoom.
-- `/` jumps to the search. It finds lessons and commands.
+- Click an underlined word, such as image or registry, to see what it means.
+- `/` jumps to the search. It finds lessons, commands and words.
 - Each lesson ends with one question. The right answer marks it as finished.
 - Your place and your finished lessons are kept in this browser, on this computer only.
 - 85 lessons have an exercise of the same name in [practice/](../practice/). The lesson shows the command that starts it.
+
+## The labs
+
+**Try this in the lab** opens a practice terminal, a small file editor and a small browser under a 3D scene that follows every command. Each task is checked while you work, with a hint and an answer if you get stuck. There is also an empty practice terminal and a swarm of three hosts to try things on.
+
+The labs run in your browser, so there is nothing to install and nothing can break. That also means they are an imitation of Docker, written for this course:
+
+- Commands, messages and errors follow the real ones, which were recorded from Docker Engine 29.10.
+- 17 well-known images can be pulled. Inside a container you have the common Linux commands, small web apps in Node.js and Python, nginx, Redis and PostgreSQL. A command that is missing says so.
+- Containers have no internet, and times and sizes are examples.
+
+For the real Docker, use the codespace: see [practice/](../practice/).
 
 ## What it covers
 
 | Level | Part | Lessons |
 |---|---|---|
+| Beginner | Start from zero | 11 |
 | Beginner | What Docker is | 6 |
 | Beginner | Running containers | 8 |
 | Beginner | Building images | 13 |
@@ -66,7 +80,12 @@ To host it somewhere else, `npm run build` writes a plain static site to `dist/`
 - `src/curriculum.json`: levels, parts, lessons and their documentation pages
 - `src/lessons/`: the lessons, one file per part. A lesson is a list of objects and a list of steps that move them.
 - `src/engine/`: the 3D objects, camera and playback, on [three.js](https://threejs.org/)
+- `src/glossary.ts`: Docker's words in plain English, and where the lessons underline them
+- `src/lab/`: the practice terminal. `core/` is a small shell, a clock and files that know nothing about Docker, and `docker/` is the imitation of Docker on top.
+- `src/labs/`: the labs, one file per part. A task is a text, a hint, an answer and a check.
 - `src/ui/`: the page around it, in React
+- `models/`: the 3D models, made in Python with [Blender](https://www.blender.org/). The top of `build.py` says how to build them.
+- `npm run check:labs` plays every lab with its own answers and checks each task
 - `npm run check:docs -- <folder>` checks the documentation links against a clone of [docker/docs](https://github.com/docker/docs)
 
 Fonts: Archivo and Red Hat Mono, both under the SIL Open Font License. three.js and React are under the MIT License. This is an independent course and is not made by Docker, Inc.

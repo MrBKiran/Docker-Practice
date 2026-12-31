@@ -120,5 +120,9 @@
  "/learn/content/run-your-first-container/": "Run your first container",
  "/learn/content/how-image-layers-and-the-build-cache-work/": "How image layers and the build cache work",
  "/learn/content/share-your-image-on-docker-hub/": "Share your image on Docker Hub",
- "/learn/content/write-your-first-dockerfile/": "Write your first Dockerfile"
+ "/learn/content/write-your-first-dockerfile/": "Write your first Dockerfile",
+ "/learn/content/keep-data-with-volumes-and-bind-mounts/": "Keep data with volumes and bind mounts",
+ "/learn/content/run-a-multi-container-app-with-compose/": "Run a multi-container app with Compose",
+ "/reference/cli/docker/": "docker",
+ "/engine/swarm/swarm-tutorial/": "Getting started with Swarm mode"
 }

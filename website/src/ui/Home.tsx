@@ -4,7 +4,12 @@ import course from '../curriculum.json';
 import type { Stage } from '../engine/stage';
 import { MODULE_PAINT, Yard } from '../engine/yard';
 import { paint } from '../engine/theme';
-import { forget, LESSONS, nextUp, useProgress } from './store';
+import { TERMS } from '../glossary';
+import { hasLab } from '../labs/list';
+import { byId, forget, LESSONS, nextUp, useProgress } from './store';
+
+const LAB_COUNT = LESSONS.filter((l) => hasLab(l.id)).length;
+const WORDS = [...TERMS].sort((a, b) => a.word.toLowerCase().replace('.', '').localeCompare(b.word.toLowerCase().replace('.', '')));
 
 const HERO = { az: 24, el: 33 };
 
@@ -78,8 +83,9 @@ export function Home({ stage }: { stage: Stage | null }) {
       <section className="hero">
         <div className="hero-text" ref={text}>
           <h1>Learn Docker by watching it work</h1>
-          <p>{LESSONS.length} short lessons in 3D, from your first container to a swarm of servers. Every step shows the real command and what it moves.</p>
+          <p>{LESSONS.length} short lessons in 3D, from “what is an image?” to a swarm of servers. {LAB_COUNT} of them have a lab where you type the commands yourself, right on this page.</p>
           <a className="start" href={`#/lesson/${next.id}${p.at[next.id] ? `/${p.at[next.id] + 1}` : ''}`}>{started ? `Continue with ${next.title}` : 'Start the first lesson'}</a>
+          <a className="second" href="#/lab/free">Open the practice terminal</a>
         </div>
         {tip && <div className="tip" style={{ transform: `translate(${tip.x + 14}px, ${tip.y - 14}px)` }}><b>{tip.title}</b><span>{tip.module}</span></div>}
       </section>
@@ -90,11 +96,20 @@ export function Home({ stage }: { stage: Stage | null }) {
             {course.modules.filter((m) => m.level === lv.id).map((m) => (
               <div key={m.id} className="bay">
                 <h3><i style={{ background: paint(MODULE_PAINT[m.id]) }} />{m.title}</h3>
-                <ol>{m.lessons.map((l) => <li key={l.id}><a href={`#/lesson/${l.id}`} className={p.done[l.id] ? 'done' : undefined}>{l.title}{p.done[l.id] ? <span className="sr"> (finished)</span> : null}</a></li>)}</ol>
+                <ol>{m.lessons.map((l) => <li key={l.id}><a href={`#/lesson/${l.id}`} className={p.done[l.id] ? 'done' : undefined}>{l.title}{p.done[l.id] ? <span className="sr"> (finished)</span> : null}</a>{hasLab(l.id) && <a className="lab-mark" href={`#/lab/${l.id}`}>Lab<span className="sr"> for {l.title}</span></a>}</li>)}</ol>
               </div>
             ))}
           </div>
         ))}
+        <div className="level free">
+          <h2>Try things out</h2>
+          <p><a href="#/lab/free">Practice terminal</a> An empty Docker host in your browser. Build, run and break what you like.</p>
+          <p><a href="#/lab/free-swarm">Practice swarm</a> Three hosts that you can join together and switch off.</p>
+        </div>
+        <details className="words">
+          <summary>Docker’s words in plain English</summary>
+          <dl>{WORDS.map((t) => <div key={t.word}><dt>{t.word}</dt><dd>{t.means} <a href={`#/lesson/${t.lesson}`}>{byId.get(t.lesson)?.title}</a></dd></div>)}</dl>
+        </details>
       </section>
       <footer className="foot">
         <p>The lessons follow <a href="https://docs.docker.com/" target="_blank" rel="noreferrer">docs.docker.com</a> as it stood in December 2026. This is an independent course and is not made by Docker, Inc.</p>
