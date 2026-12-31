@@ -6,9 +6,6 @@
 
 **Online:** <https://mrbkiran.github.io/Docker-Practice/>
 
-<!-- Remove this line, here and in the README at the top of the repository, once the address above opens. -->
-_Not online yet: the address starts working when this repository is public and GitHub Pages is on. Until then the owner can use the [private copy](https://claude.ai/artifact/PZrWz2DSwWRpuYDaP54out)._
-
 **On your own computer:** you need one of these two. Open a terminal in this folder first (`cd website`).
 
 **With Docker Desktop**
