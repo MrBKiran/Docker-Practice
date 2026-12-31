@@ -49,7 +49,7 @@ export function Lesson({ id, step, stage, onMenu }: { id: string; step: number; 
 
   const go = useCallback((n: number) => {
     if (n < 0) return;
-    if (n > last) { finish(id); if (next) location.hash = `#/lesson/${next.id}`; return; }
+    if (n > last) { if (next) location.hash = `#/lesson/${next.id}`; return; }
     location.hash = `#/lesson/${id}/${n + 1}`;
   }, [id, last, next]);
 
@@ -71,11 +71,15 @@ export function Lesson({ id, step, stage, onMenu }: { id: string; step: number; 
     if (s.def !== def) stage.load(def);
     if (s.def !== def || s.step !== scene) stage.go(scene, s.def !== def || scene > s.step);
     shown.current = { id, step: scene, def };
+  }, [stage, def, at, id]);
+
+  // Keeping the place must not depend on the 3D part.
+  useEffect(() => {
+    if (!def) return;
     visit(id, at);
-    if (at === def.steps.length) finish(id);
     const el = panel.current?.querySelector('[aria-current="step"]');
     el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [stage, def, at, id]);
+  }, [def, at, id]);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

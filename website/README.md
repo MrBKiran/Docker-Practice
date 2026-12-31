@@ -57,7 +57,9 @@ Not covered: accounts, billing and administration of a Docker organization in de
 
 ## Put it online
 
-`npm run build` writes a plain static site to `dist/`. Any web host can serve that folder, also from a subfolder. `npm run build:single` writes one HTML file to `dist-single/` that opens with a double click.
+The site is on GitHub Pages. Every push to `main` that changes this folder builds it again and updates it, through [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). That takes about a minute.
+
+To host it somewhere else, `npm run build` writes a plain static site to `dist/`. Any web host can serve that folder, also from a subfolder. `npm run build:single` writes one HTML file to `dist-single/` that opens with a double click.
 
 ## How it is made
 
