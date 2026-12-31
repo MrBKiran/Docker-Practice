@@ -41,7 +41,7 @@ export function Lab({ id, stage, onMenu }: { id: string; stage: Stage | null; on
       r.clock.live(); r.shell.onOut = (s, k) => screen.print(s, k); r.shell.onClear = () => screen.clear();
       r.shell.onEdit = (path) => { setFile(path); setSide('files'); setTab('files'); };
       screen.print(from ? 'Welcome back. Everything you did before is still set up.\n' : 'A practice terminal. Type help to see what it can do.\n', 'out');
-      atRef.current = from; setAt(from); setOpen(from); setLab(lab); setSide(lab.files || lab.tasks.some((t) => /Files tab/.test(t.do + t.hint)) ? 'files' : ''); setPrompt(r.shell.top.prompt); setRun(r); document.title = `Lab: ${lab.title} | Docker Yard`;
+      atRef.current = from; setAt(from); setOpen(from); setLab(lab); setUrl(lab.tasks.map((t) => `${t.do} ${t.answer}`).join(' ').match(/localhost:\d+/)?.[0] ?? 'localhost:8080'); setSide(lab.files || lab.tasks.some((t) => /Files tab/.test(t.do + t.hint)) ? 'files' : ''); setPrompt(r.shell.top.prompt); setRun(r); document.title = `Lab: ${lab.title} | Docker Yard`;
     }).catch((e) => { console.error(e); if (alive) setTrouble('This lab did not load. Check the connection and reload the page.'); });
     return () => { alive = false; mine?.close(); };
     // Progress is read once, when the lab opens.

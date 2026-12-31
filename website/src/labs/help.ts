@@ -25,7 +25,7 @@ export const ran = (t: T, re: RegExp, say: string): Answer => { const r = t.did(
 /** A command was run and answered something that matches. */
 export const said = (t: T, re: RegExp, out: RegExp, say: string): Answer => need(t.ran.some((r) => re.test(r.line) && out.test(r.out)), say);
 /** The page was looked at, in the browser or with curl. */
-export const visited = (t: T, at: RegExp, say: string): Answer => need(t.opened.some((u) => at.test(u)) || t.ran.some((r) => /^(curl|wget)\b/.test(r.line) && at.test(r.line) && !r.code), say);
+export const visited = (t: T, at: RegExp, say: string, times = 1): Answer => need(t.opened.filter((u) => at.test(u)).length + t.ran.filter((r) => /^(curl|wget)\b/.test(r.line) && at.test(r.line) && !r.code).length >= times, say);
 export const has = (t: T, file: string, re: RegExp, say: string): Answer => (t.fs.isFile(`${t.home}/${file}`) ? need(re.test(t.read(file)), say) : `There is no file called ${file} yet.`);
 /** Writes a file from the terminal, for answers. */
 export const write = (file: string, text: string) => `cat > ${file} <<'EOF'\n${text.replace(/\n+$/, '')}\nEOF`;
